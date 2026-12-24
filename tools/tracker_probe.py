@@ -1,11 +1,14 @@
 """Which sources behind the tracker answer from a runner, and in what shape."""
-import requests, json, time
+import requests, json, time, os
+from concurrent.futures import ThreadPoolExecutor
+POOL=ThreadPoolExecutor(24); JOBS=[]
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/125.0 Safari/537.36"}
-def show(name,url,f=lambda r:r.text[:400],**k):
+def show(name,url,f=lambda r:r.text[:400],**k): JOBS.append((name,POOL.submit(one,name,url,f,k)))
+def one(name,url,f,k):
     try:
-        r=requests.get(url,headers=UA,timeout=40,**k)
-        print(f"\n== {name}: {r.status_code} {len(r.content)}b"); print("   ",str(f(r))[:1500] if r.ok else r.text[:160])
-    except Exception as e: print(f"\n== {name}: ERR {str(e)[:200]}")
+        r=requests.get(url,headers=UA,timeout=20,**k)
+        return f"{r.status_code} {len(r.content)}b\n    "+(str(f(r))[:1500] if r.ok else r.text[:160])
+    except Exception as e: return "ERR "+str(e)[:200]
 F="https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=2025-06-01"
 for s in ("DFEDTARU","DGS2","ICSA","IC4WSA","PCEPILFE","PCEPI","DTWEXBGS","VIXCLS"):
     show("fred "+s,F%s,lambda r:r.text.strip().splitlines()[-2:])
@@ -49,3 +52,9 @@ try:
     r=requests.post("https://ethereum-rpc.publicnode.com",json={"jsonrpc":"2.0","id":1,"method":"eth_feeHistory","params":["0x400","latest",[]]},headers=UA,timeout=30)
     f=[int(x,16)/1e9 for x in r.json()["result"]["baseFeePerGas"]]; print("\n== rpc base fee",r.status_code,sum(f)/len(f))
 except Exception as e: print("rpc ERR",e)
+
+end=time.time()+60
+for n,j in JOBS:
+    try: print(f"\n== {n}: {j.result(timeout=max(0.1,end-time.time()))}")
+    except Exception as e: print(f"\n== {n}: TIMED OUT")
+import sys; sys.stdout.flush(); os._exit(0)
