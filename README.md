@@ -12,7 +12,7 @@ Every figure that can refresh itself does; everything else carries a visible dat
 | 00 | `index.html` | Home. Sets the scene, live tickers, routes into the argument. |
 | 01 | `thesis.html` | The case: euro debasement against what the Ethereum network actually settles. |
 | 02 | `allocation.html` | How much. A hypothetical €100,000 portfolio, fully editable. |
-| 03 | `adoption.html` | Adoption. The post-quantum race and AI-agent payments with evidence on both sides, Ethereum's market shares, 19 signals rated by published rules, a relative-value simulator, news and dates. |
+| 03 | `adoption.html` | Adoption, in five views (`#case`, `#uses`, `#banks`, `#signals`, `#dates`): the two narratives with evidence on both sides; fees, market shares, eleven uses and who holds the ether; 24 bank programmes and the actors behind them; 19 signals rated by published rules and a relative-value simulator; dates and news. |
 | 04 | `path.html` | The path. ETH and BTC scenario paths to December 2030, with the drawdowns. |
 | 05 | `sentiment.html` | Price against the Crypto Fear & Greed Index, daily since February 2018. |
 | 06 | `sbet.html` | Treasury companies: how they are financed and what the market pays for them. |
@@ -57,6 +57,10 @@ the file's `stale` field.
 | Strategy's bitcoin, debt, preferred shares, dollar reserve | strategy.com |
 | Fed target range, Treasury yields | New York Fed, US Treasury |
 | Bitcoin's average purchase price | bitcoin-data.com |
+| Layer-two fees, rent paid to Ethereum | growthepie |
+| Ether issued and burned, block size | ultrasound.money, a public node |
+| Bank and payment tokens in circulation | DefiLlama, by token |
+| Deposits per application, Polymarket volume | DefiLlama |
 | Euro-area inflation | Eurostat |
 | Status line of the main upgrade proposals | ethereum/EIPs, bitcoin/bips |
 
@@ -77,10 +81,34 @@ what the dashboard is actually for.
 | `assumptions.json` | The canonical price targets every page reads, so they cannot drift apart. |
 | `notes.json` | Editorial: allocator quotes, forecasts, treasury companies, ETH/BTC historical averages. Each block carries its own `as_of`. |
 | `adoption.json` | Editorial half of the adoption page: targets, evidence, events, calendar, with sources. Shown as soon as it is published. |
+| `usage.json` | The adoption page's uses, bank programmes, actors and a few dated figures, with sources. |
 | `scenarios.json` | The drawn scenario paths. Illustrative, not forecasts. |
 
 Do not edit `data.json` — it is generated, and it carries history further back
 than CoinGecko's free window reaches.
+
+### Keeping the adoption page current
+
+Three speeds, one rule: nothing goes stale unannounced.
+
+1. **Nightly, no hands.** Every amount a free feed publishes. A bank token still to
+   be listed (EURQI, JPMD, SOFIUSD) appears by itself once DefiLlama counts it.
+2. **Worked out from the rows.** Programme counts per network, the calendar, the
+   launch feed and the supply split are computed from `usage.json` and
+   `adoption.json`. A programme is written once and shows up in each place.
+3. **By hand, when flagged.** `tracker.py` lists in `tracker.json > review` every
+   deadline that has passed and every entry older than 45 days. The run's summary
+   shows a warning, the page footnote gives the count, and passed deadlines move to
+   "outcome to confirm" by the reader's own clock.
+
+To settle a flagged programme in `usage.json`: if it launched, set `state` to `live`,
+add `launch` (YYYY-MM-DD) and drop the step from `next`; if it slipped, change
+`next[].to` and its label. Either way, update `as_of`. For a calendar row in
+`adoption.json`, set `"closed": true` or move it to `events`.
+
+`reach` in `uses` (lock, fees, little, none) and the order of the actor groups are
+judgements. They replace the numerical scores of the source paper, which had no
+published method.
 
 ## The scenario paths
 

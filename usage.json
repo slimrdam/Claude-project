@@ -601,7 +601,7 @@
    "who": "MUFG, SMBC, Mizuho, Progmat, SBI Shinsei",
    "chain": "Progmat, which supports Ethereum among others",
    "chain_fr": "Progmat, compatible avec Ethereum entre autres",
-   "rail": "public",
+   "rail": "open",
    "state": "planned",
    "as_of": "2026-12-24",
    "src": [
@@ -671,8 +671,8 @@
    "id": "australia",
    "area": "asia",
    "name": "Reserve Bank of Australia, Project Acacia",
-   "what": "Twenty experiments with tokenised markets, twelve with real money. The report is published, and no service has been decided.",
-   "what_fr": "Vingt expériences de marchés tokenisés, dont douze avec de l'argent réel. Le rapport est publié, aucun service n'est décidé.",
+   "what": "Twenty experiments with tokenised markets, twelve with real money. Completed in May 2026. The report is published, and no service has been decided.",
+   "what_fr": "Vingt expériences de marchés tokenisés, dont douze avec de l'argent réel. Terminé en mai 2026. Le rapport est publié, aucun service n'est décidé.",
    "who": "RBA, ANZ, Commonwealth Bank, Westpac, NAB",
    "chain": "Several, public and private",
    "chain_fr": "Plusieurs, publiques et privées",
@@ -683,9 +683,7 @@
     "Project Acacia",
     "https://acacia.rem.money/project"
    ],
-   "name_fr": "Banque de réserve d'Australie, Project Acacia",
-   "since": "Completed May 2026",
-   "since_fr": "Terminé en mai 2026"
+   "name_fr": "Banque de réserve d'Australie, Project Acacia"
   },
   {
    "id": "korea",

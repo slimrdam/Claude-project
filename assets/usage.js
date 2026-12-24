@@ -20,8 +20,10 @@ const old = (d, n) => (Date.parse(today()) - Date.parse(d)) / 864e5 > (n || (T.r
 const overdue = p => (p.next || []).some(n => n.to < today());
 const meth = (v, dp) => S.num(v, dp == null ? 2 : dp) + "M ETH".replace("M", FR() ? " M" : "M");
 const amount = (v, ccy) => {
-  const y = SYM[ccy] || ccy, b = Math.abs(v) >= 1e9, n = b ? v / 1e9 : v / 1e6, s = S.num(n, n >= 100 ? 0 : 1);
-  return FR() ? s + (b ? " Md" : " M") + (y.length > 2 ? " " : "") + y : (y.length > 2 ? y + " " : y) + s + (b ? "B" : "M");
+  const y = ccy === "USD" && !FR() ? "US$" : SYM[ccy] || ccy, code = y === ccy;
+  if (Math.abs(v) < 1e5) return FR() ? S.num(v, 0) + " " + y : (code ? y + " " : y) + S.num(v, 0);
+  const b = Math.abs(v) >= 1e9, n = b ? v / 1e9 : v / 1e6, s = S.num(n, n >= 100 ? 0 : 1);
+  return FR() ? s + (b ? " Md" : " M") + (code ? " " : "") + y : (code ? y + " " : y) + s + (b ? "B" : "M");
 };
 const age = d => old(d) ? ` <span class="asof">${t("us.old", { d: S.date(d) })}</span>` : "";
 
@@ -32,7 +34,7 @@ function feeflow() {
   $("feeflow").innerHTML =
     H.cell(t("us.fee.l1"), amount(l.l1_fees, "USD"), t("us.fee.l1.x", { p: S.signed(l.l1_prev ? l.l1_fees / l.l1_prev - 1 : null, 0) })) +
     H.cell(t("us.fee.l2"), amount(l.fees, "USD"), t("us.fee.l2.x", { n: S.num(l.tx / l.tx_l1, 0) })) +
-    H.cell(t("us.fee.rent"), S.pct(l.rent / l.fees, 1), t("us.fee.rent.x", { v: S.usd(l.rent, 0) }), "var(--down)") +
+    H.cell(t("us.fee.rent"), S.pct(l.rent / l.fees, 1), t("us.fee.rent.x", { v: amount(l.rent, "USD") }), "var(--down)") +
     H.cell(t("us.fee.even"), even ? S.num(even, 1) + " gwei" : "—", gw != null ? t("us.fee.even.x", { g: S.num(gw, 2) }) : "");
   $("feenote").innerHTML = b ? t("us.fee.note", { b: S.num(b.burned7, 0), i: S.num(b.issued7, 0) }) : "";
 }
@@ -74,7 +76,7 @@ function uses() {
   $("usekey").innerHTML = Object.keys(REACH).map(k =>
     `<span class="lg"><span class="sq" style="background:${REACH[k]}"></span>${t("us.reach." + k)}</span>`).join("");
   const o = Object.keys(REACH);
-  $("uses").innerHTML = U.uses.slice().sort((a, b) => o.indexOf(a.reach) - o.indexOf(b.reach)).map(u =>
+  $("uselist").innerHTML = U.uses.slice().sort((a, b) => o.indexOf(a.reach) - o.indexOf(b.reach)).map(u =>
     `<details class="sig" style="--c:${REACH[u.reach]}"><summary><span class="nm">${L(u, "name")}</span>` +
     `<span class="vl">${scale(u.id) || ""}</span><span class="ru">${t("us.u." + u.id)}</span>` +
     `<span class="stt">${t("us.reach." + u.reach + ".s")}</span></summary>` +
