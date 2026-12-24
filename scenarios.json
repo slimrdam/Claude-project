@@ -63,6 +63,18 @@
   "ath_note": "August 2025 all-time high",
   "rails": [
    [
+    2000,
+    "round",
+    "Round number, lost in mid-November 2026.",
+    "Chiffre rond, perdu à la mi-novembre 2026."
+   ],
+   [
+    2500,
+    "cycle",
+    "Where the September 2026 drawing began. Buyers from that month are waiting to break even.",
+    "Le point de départ du dessin de septembre 2026. Les acheteurs de ce mois attendent de rentrer dans leurs frais."
+   ],
+   [
     3000,
     "round",
     "Round number and the shelf that broke on the way down.",
@@ -113,8 +125,8 @@
    [
     17500,
     "ext",
-    "Second-leg extension after the 2028 unwind.",
-    "Extension de la deuxième jambe après le reflux de 2028."
+    "Second-leg extension, reached only on the faster path before 2030.",
+    "Extension de la deuxième jambe, atteinte avant 2030 sur la seule trajectoire rapide."
    ],
    [
     25000,
@@ -184,9 +196,9 @@
      "label": "June–August 2027",
      "hi": 3271,
      "lo": 1926,
-     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and the low is approached a second time.",
+     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and much of the ground regained is lost.",
      "label_fr": "Juin–août 2027",
-     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et le point bas est approché une seconde fois."
+     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et une bonne part du terrain repris est reperdue."
     },
     {
      "a": 13,
@@ -281,9 +293,9 @@
      "label": "July–September 2027",
      "hi": 2347,
      "lo": 1494,
-     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and the low is approached a second time.",
+     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and much of the ground regained is lost.",
      "label_fr": "Juillet–septembre 2027",
-     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et le point bas est approché une seconde fois."
+     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et une bonne part du terrain repris est reperdue."
     },
     {
      "a": 14,
@@ -324,6 +336,18 @@
   "ath_note": "computed from the trailing price window at build time",
   "rails": [
    [
+    60000,
+    "round",
+    "Round number, lost at the start of December 2026.",
+    "Chiffre rond, perdu début décembre 2026."
+   ],
+   [
+    77000,
+    "cycle",
+    "Where the September 2026 drawing began, and close to Strategy's average purchase price of about $75,000.",
+    "Le point de départ du dessin de septembre 2026, proche du prix d'achat moyen de Strategy, environ 75 000 $."
+   ],
+   [
     100000,
     "round",
     "The number that defines the last cycle. Reclaiming it is the whole first leg.",
@@ -338,14 +362,14 @@
    [
     150000,
     "round",
-    "Conservative-case target. About a $3T market, near a fifth of physical gold.",
-    "Objectif du scénario conservateur. Un marché d'environ 3 000 Md$, près du cinquième de l'or physique."
+    "Conservative-case target. About a $3T market, near an eighth of physical gold.",
+    "Objectif du scénario conservateur. Un marché d'environ 3 000 Md$, près du huitième de l'or physique."
    ],
    [
     175000,
     "ext",
-    "Where the 2028 unwind starts from on the faster path.",
-    "D'où part le reflux de 2028 sur la trajectoire rapide."
+    "Halfway between the conservative target and the first $4T market.",
+    "À mi-chemin entre l'objectif conservateur et un premier marché de 4 000 Md$."
    ],
    [
     200000,
@@ -356,8 +380,8 @@
    [
     250000,
     "round",
-    "Optimistic-case target. A $5T market, about a third of physical gold.",
-    "Objectif du scénario optimiste. Un marché de 5 000 Md$, environ le tiers de l'or physique."
+    "Optimistic-case target, and Standard Chartered's for 2030. A $5T market, about a fifth of physical gold.",
+    "Objectif du scénario optimiste, et celui de Standard Chartered pour 2030. Un marché de 5 000 Md$, environ le cinquième de l'or physique."
    ],
    [
     300000,
@@ -427,9 +451,9 @@
      "label": "June–August 2027",
      "hi": 76747,
      "lo": 51244,
-     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and the low is approached a second time.",
+     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and much of the ground regained is lost.",
      "label_fr": "Juin–août 2027",
-     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et le point bas est approché une seconde fois."
+     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et une bonne part du terrain repris est reperdue."
     },
     {
      "a": 14,
@@ -524,9 +548,9 @@
      "label": "July–September 2027",
      "hi": 67539,
      "lo": 46556,
-     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and the low is approached a second time.",
+     "note": "The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and much of the ground regained is lost.",
      "label_fr": "Juillet–septembre 2027",
-     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et le point bas est approché une seconde fois."
+     "note_fr": "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et une bonne part du terrain repris est reperdue."
     },
     {
      "a": 15,
@@ -568,6 +592,17 @@
    "anchor": {
     "eth": 2500,
     "btc": 77400
+   },
+   "expected": {
+    "month": "2026-12",
+    "eth": {
+     "base": 2740,
+     "bull": 2920
+    },
+    "btc": {
+     "base": 83100,
+     "bull": 84500
+    }
    }
   }
  ]

@@ -1,66 +1,70 @@
 {
   "_comment": "Editorial content. NOT auto-refreshed. Every block carries its own as_of and the app prints it, so stale commentary is visible rather than silently wrong. Bilingual: *_fr fields are the French copy.",
-  "as_of": "2026-08-15",
+  "as_of": "2026-12-24",
   "quotes": [
     {
-      "who": "BlackRock · $14T AUM",
-      "who_fr": "BlackRock · 14 000 Md$ gérés",
-      "head": "“The toll road for tokenised finance”",
-      "head_fr": "« Le péage de la finance tokenisée »",
-      "body": "Larry Fink describes Ethereum as the toll road for tokenised finance, projecting that the $500 trillion of global financial assets will eventually be tokenised for 24/7 settlement. Most existing tokenised real-world assets already sit on Ethereum.",
-      "body_fr": "Larry Fink qualifie Ethereum de péage de la finance tokenisée, et prévoit que les 500 000 milliards de dollars d'actifs financiers mondiaux finiront tokenisés pour un règlement 24h/24. L'essentiel des actifs réels déjà tokenisés se trouve sur Ethereum."
+      "who": "BlackRock · $15.5T managed",
+      "who_fr": "BlackRock · 15 500 Md$ gérés",
+      "head": "More use does not mean a higher token",
+      "head_fr": "Plus d'usage ne veut pas dire un jeton plus cher",
+      "body": "Larry Fink has called Ethereum the toll road of tokenised finance. In December 2026 the same firm's research added the caveat: Ethereum and its layer twos carry 53% of stablecoins and 51% of tokenised assets, yet wider use does not automatically raise the value of the token.",
+      "body_fr": "Larry Fink a qualifié Ethereum de péage de la finance tokenisée. En décembre 2026, la recherche de la même maison ajoutait la réserve : Ethereum et ses couches 2 portent 53 % des stablecoins et 51 % des actifs tokenisés, mais l'usage accru n'augmente pas automatiquement la valeur du jeton."
     },
     {
-      "who": "Fidelity · $4.9T AUM",
-      "who_fr": "Fidelity · 4 900 Md$ gérés",
-      "head": "“A unique hybrid asset”",
-      "head_fr": "« Un actif hybride unique »",
-      "body": "Sets out ether's hybrid case: network fuel, universal reserve collateral, and a natively yield-bearing asset through staking, at roughly 2.7% a year.",
-      "body_fr": "Défend la thèse hybride de l'ether : carburant du réseau, collatéral de réserve universel, et actif à rendement natif via le staking, autour de 2,7 % par an."
+      "who": "Fidelity Digital Assets",
+      "who_fr": "Fidelity Digital Assets",
+      "head": "The post-quantum pivot",
+      "head_fr": "Le virage post-quantique",
+      "body": "Its December 2026 report highlights the narrowing of Ethereum's next upgrade to post-quantum and post-AI readiness, targeted for the first quarter of 2027. It counts $19.4B of tokenised assets on the network, 38% of the market, and 35% of all ether staked.",
+      "body_fr": "Son rapport de décembre 2026 souligne le recentrage de la prochaine mise à jour d'Ethereum sur la préparation post-quantique et post-IA, visée pour le premier trimestre 2027. Il recense 19,4 Md$ d'actifs tokenisés sur le réseau, soit 38 % du marché, et 35 % des ethers en staking."
     },
     {
-      "who": "Franklin Templeton · $2T AUM",
-      "who_fr": "Franklin Templeton · 2 000 Md$ gérés",
-      "head": "“10x stablecoins, and AI agents”",
-      "head_fr": "« Stablecoins ×10 et agents IA »",
-      "body": "Projects tenfold growth in stablecoins, and notes that autonomous AI agents will use blockchain rails natively because they have no legal identity and cannot hold bank accounts.",
-      "body_fr": "Prévoit une multiplication par dix du marché des stablecoins, et souligne que les agents IA autonomes utiliseront nativement la blockchain : ils n'ont ni identité juridique ni compte bancaire."
+      "who": "Standard Chartered",
+      "who_fr": "Standard Chartered",
+      "head": "Targets halved, direction kept",
+      "head_fr": "Objectifs divisés par deux, direction maintenue",
+      "body": "On 4 December 2026 the bank cut its bitcoin path in half: $100,000 for 2027 and $250,000 for 2030, from $500,000. It still expects ether to gain on bitcoin. A forecast revised this far in one step is a measure of how uncertain all of them are.",
+      "body_fr": "Le 4 décembre 2026, la banque a divisé par deux sa trajectoire pour le bitcoin : 100 000 $ pour 2027 et 250 000 $ pour 2030, contre 500 000 $. Elle attend toujours une progression de l'ether face au bitcoin. Une prévision révisée de cette ampleur en une fois mesure l'incertitude de toutes les autres."
     }
   ],
   "adoption": {
-    "as_of": "2026-08-15",
+    "as_of": "2026-12-23",
     "cards": [
       [
         "Tokenised assets, all chains",
         "Actifs tokenisés, toutes chaînes",
-        "$38.2B",
-        "Excludes stablecoins. Growing roughly 30% a quarter.",
-        "Hors stablecoins. En croissance d'environ 30 % par trimestre."
+        "~$51B",
+        "Excludes stablecoins. $38B in August; counts vary by source.",
+        "Hors stablecoins. 38 Md$ en août ; les décomptes varient selon la source.",
+        "~51 Md$"
       ],
       [
         "Ethereum's share of tokenised assets",
         "Part d'Ethereum dans les actifs tokenisés",
-        "~57%",
-        "BlackRock, JPMorgan and Amundi funds settle here.",
-        "Les fonds BlackRock, JPMorgan et Amundi s'y règlent."
+        "38%",
+        "About 57% in August on a different count. 51% with layer twos.",
+        "Environ 57 % en août selon un autre décompte. 51 % avec les couches 2.",
+        "38 %"
       ],
       [
-        "Daily active users, L1 + L2",
-        "Utilisateurs actifs quotidiens, L1 + L2",
-        "3.8M",
-        "About 500k in 2021. No free API publishes this reliably.",
-        "Environ 500 000 en 2021. Aucune API gratuite ne publie ce chiffre de façon fiable."
+        "Daily active addresses, L1 + L2",
+        "Adresses actives par jour, L1 + L2",
+        "2.7M",
+        "About 470k on Ethereum itself. Addresses, not people.",
+        "Environ 470 000 sur Ethereum même. Des adresses, pas des personnes.",
+        "2,7 M"
       ],
       [
-        "Spot ETH ETF net inflows",
-        "Collecte nette des ETF ETH au comptant",
-        "$1.4B",
-        "Ten consecutive days in late August.",
-        "Dix jours consécutifs fin août."
+        "Spot ETH ETF flows, December",
+        "Flux des ETF ETH au comptant, décembre",
+        "−$0.2B",
+        "Net withdrawals to 21 December, after record outflows from bitcoin funds in November.",
+        "Retraits nets au 21 décembre, après des sorties record des fonds bitcoin en novembre.",
+        "−0,2 Md$"
       ]
     ],
-    "caveat": "Messari's August read found Ethereum's fundamentals close to flat: tokenised value +2.1%, stablecoin supply +0.2%, application revenue +1.6%, transactions −3.2%. Flows recovered; usage didn't.",
-    "caveat_fr": "L'analyse Messari d'août trouvait des fondamentaux Ethereum quasi stables : valeur tokenisée +2,1 %, offre de stablecoins +0,2 %, revenus applicatifs +1,6 %, transactions −3,2 %. Les flux sont revenus ; l'usage non."
+    "caveat": "The market grew faster than Ethereum did. The dollar amount of tokenised assets on Ethereum rose while its share fell. Part three follows these figures daily.",
+    "caveat_fr": "Le marché a grandi plus vite qu'Ethereum. Le montant d'actifs tokenisés sur Ethereum a augmenté pendant que sa part reculait. La troisième partie suit ces chiffres au quotidien."
   },
   "ethbtc_levels": [
     [
@@ -81,9 +85,9 @@
     ]
   ],
   "treasury_note": {
-    "as_of": "2026-09-05",
-    "text": "Accumulation was ferocious through August 2025, then essentially stopped. Whatever is driving the equity's rerating, it is not the company buying more ether.",
-    "text_fr": "L'accumulation a été féroce jusqu'en août 2025, puis s'est essentiellement arrêtée. Quelle que soit la cause de la revalorisation de l'action, ce n'est pas la société qui achète davantage d'ether."
+    "as_of": "2026-12-24",
+    "text": "Accumulation was ferocious through August 2025, then essentially stopped. Since then the company has kept its ether, earned staking income on it, and in November 2026 spent $10M buying back its own shares, the option that adds ether per share while they trade below their backing.",
+    "text_fr": "L'accumulation a été féroce jusqu'en août 2025, puis s'est essentiellement arrêtée. Depuis, la société conserve son ether, en perçoit un revenu de staking, et a consacré 10 M$ en novembre 2026 au rachat de ses propres actions, l'option qui augmente l'ether par action tant que celles-ci se traitent sous leur garantie."
   },
   "treasury_profile": {
     "_comment": "Company-specific claims about SharpLink's funding model. Editorial, from company filings and releases — no free API publishes capital structure. Re-verify when the company reports.",
@@ -98,28 +102,30 @@
   },
   "forecasts": {
     "_comment": "Published third-party price targets, taken from the investment simulator. Editorial: these are other people's forecasts, not this site's, and long-range crypto forecasts have a poor record. Kept so the spread is visible rather than a single number.",
-    "as_of": "2026-08-31",
+    "as_of": "2026-12-24",
     "eth": [
       {
         "who": "Standard Chartered",
         "usd": 40000,
         "by": "2030",
-        "note": "Stablecoin and tokenisation case",
-        "note_fr": "Thèse des stablecoins et de la tokenisation"
+        "note": "Stablecoin and tokenisation case, last confirmed in February 2026",
+        "note_fr": "Thèse des stablecoins et de la tokenisation, confirmée pour la dernière fois en février 2026"
       },
       {
         "who": "VanEck, base case",
         "usd": 11800,
         "by": "2030",
         "note": "Valued on the fees the network earns",
-        "note_fr": "Valorisé sur les frais que le réseau perçoit"
+        "note_fr": "Valorisé sur les frais que le réseau perçoit",
+        "who_fr": "VanEck, scénario central"
       },
       {
         "who": "Cautious end of the range",
         "usd": 8000,
         "by": "2030",
         "note": "Rival chains capture the fees",
-        "note_fr": "Les chaînes concurrentes captent les frais"
+        "note_fr": "Les chaînes concurrentes captent les frais",
+        "who_fr": "Bas de la fourchette"
       }
     ],
     "btc": [
@@ -128,39 +134,49 @@
         "usd": 710000,
         "by": "2030",
         "note": "Digital-gold model",
-        "note_fr": "Modèle de l'or numérique"
+        "note_fr": "Modèle de l'or numérique",
+        "who_fr": "ARK Invest, scénario central"
       },
       {
-        "who": "ARK Invest, bear case",
+        "who": "ARK Invest, low case",
         "usd": 300000,
         "by": "2030",
         "note": "Same model, lower adoption",
-        "note_fr": "Même modèle, adoption plus faible"
+        "note_fr": "Même modèle, adoption plus faible",
+        "who_fr": "ARK Invest, scénario bas"
+      },
+      {
+        "who": "Standard Chartered",
+        "usd": 250000,
+        "by": "2030",
+        "note": "Halved from $500,000 on 4 December 2026",
+        "note_fr": "Divisé par deux depuis 500 000 $ le 4 décembre 2026"
       },
       {
         "who": "Aggregated analyst average",
         "usd": 114000,
         "by": "2030",
         "note": "The median of published forecasts",
-        "note_fr": "La médiane des prévisions publiées"
+        "note_fr": "La médiane des prévisions publiées",
+        "who_fr": "Moyenne agrégée des analystes"
       }
     ],
-    "caveat": "These are published third-party targets converted to a common horizon. The spread between them is wider than any one of them is precise; read the range, not a number.",
-    "caveat_fr": "Ce sont des objectifs publiés par des tiers, ramenés à un horizon commun. L'écart entre eux est plus large qu'aucun n'est précis : lire la fourchette, pas un chiffre."
+    "caveat": "These are published third-party targets converted to a common horizon. The spread between them is wider than any one of them is precise; read the range, not a number. Those not marked as revised predate the fall of late 2026.",
+    "caveat_fr": "Ce sont des objectifs publiés par des tiers, ramenés à un horizon commun. L'écart entre eux est plus large qu'aucun n'est précis : lire la fourchette, pas un chiffre. Ceux qui ne sont pas signalés comme révisés datent d'avant la chute de fin 2026."
   },
   "valuation_anchors": {
-    "_comment": "The arithmetic behind the two cases. Editorial inputs; no free API publishes assets under management or the gold market's size.",
-    "as_of": "2026-08-15",
-    "aum_top3_usd_bn": 23000,
+    "_comment": "The arithmetic behind the two cases. Editorial inputs; no free API publishes assets under management or the gold market's size. Gold: about 7 billion ounces above ground at roughly $3,600 (23 Dec 2026). Managers: BlackRock 15.5T and Franklin 1.8T as reported for Q3 2026, Fidelity about 6.8T, its last figure known here.",
+    "as_of": "2026-12-24",
+    "aum_top3_usd_bn": 24000,
     "aum_note": "BlackRock, Fidelity and Franklin Templeton combined",
     "aum_note_fr": "BlackRock, Fidelity et Franklin Templeton réunis",
     "allocation_pct": 0.025,
     "allocation_note": "Within the 1% to 5% range portfolio research suggests",
     "allocation_note_fr": "Dans la fourchette de 1 % à 5 % que suggère la recherche de portefeuille",
-    "gold_market_usd_bn": 16000,
-    "btc_supply_m": 19.9,
-    "gold_note": "Bitcoin at $200,000 is about a $4T market, roughly a quarter of physical gold",
-    "gold_note_fr": "Un bitcoin à 200 000 $ représente un marché d'environ 4 000 Md$, soit près du quart de l'or physique"
+    "gold_market_usd_bn": 25000,
+    "btc_supply_m": 20.1,
+    "gold_note": "Bitcoin at $200,000 is about a $4T market, roughly a sixth of physical gold",
+    "gold_note_fr": "Un bitcoin à 200 000 $ représente un marché d'environ 4 000 Md$, soit près du sixième de l'or physique"
   },
   "long_run_returns": {
     "_comment": "Fixed historical anchors, used to show what each asset has actually returned per year over the long run beside the return a price target implies. No free API publishes a ten-year window, so the start prices are editorial and dated; the end of the window is live spot, so the figure refreshes on its own. Monthly closes, rounded, from the first of the month.",
@@ -183,89 +199,59 @@
   },
   "ownership": {
     "_comment": "Who owns the shares, and the short-interest figures as a published screener reports them. PRECEDENCE: a value set here wins; failing that the page uses the percentage the feed reports on the float it publishes (stockanalysis, rebuilt nightly); failing both it divides the FINRA settlement by float_shares below. float_shares is now only that last-resort denominator, so a stale value makes the position read higher than the market sees it. Holder positions are last-reported 13F; percentages are of shares outstanding.",
-    "as_of": "2026-08-31",
-    "source": "13F filings and the FINRA short-interest settlement",
-    "source_fr": "Déclarations 13F et arrêté FINRA des positions vendeuses",
+    "as_of": "2026-09-30",
+    "source": "13F filings for 30 September 2026, as listed by aggregators",
+    "source_fr": "Déclarations 13F au 30 septembre 2026, relevées par des agrégateurs",
     "reported_source": "fintel.io/ss/us/sbet",
     "reported_as_of": null,
     "short_float_pct": null,
     "short_shares": null,
     "days_to_cover": null,
-    "float_shares": 167000000,
-    "institutional_pct": 0.6,
-    "top_n_pct": 0.484,
+    "float_shares": 210200000,
+    "institutional_pct": 0.53,
+    "top_n_pct": 0.265,
     "holders": [
       {
         "name": "FMR / Fidelity",
-        "shares": 27590000,
-        "pct": 0.133,
+        "shares": 29300000,
+        "pct": 0.136,
         "kind": "passive"
-      },
-      {
-        "name": "Highbridge Capital",
-        "shares": 24370000,
-        "pct": 0.099,
-        "kind": "quant"
       },
       {
         "name": "BlackRock",
-        "shares": 16140000,
-        "pct": 0.076,
+        "shares": 14940000,
+        "pct": 0.069,
         "kind": "passive"
-      },
-      {
-        "name": "Consensys",
-        "shares": 10100000,
-        "pct": 0.043,
-        "kind": "strategic"
-      },
-      {
-        "name": "Renaissance Technologies",
-        "shares": 5840000,
-        "pct": 0.027,
-        "kind": "quant"
       },
       {
         "name": "Geode Capital Management",
-        "shares": 5470000,
-        "pct": 0.026,
+        "shares": 5450000,
+        "pct": 0.025,
         "kind": "passive"
-      },
-      {
-        "name": "UBS Group",
-        "shares": 4700000,
-        "pct": 0.022,
-        "kind": "passive"
-      },
-      {
-        "name": "Invesco",
-        "shares": 4430000,
-        "pct": 0.021,
-        "kind": "passive"
-      },
-      {
-        "name": "Citadel Advisors",
-        "shares": 4150000,
-        "pct": 0.02,
-        "kind": "quant"
       },
       {
         "name": "State Street",
-        "shares": 3650000,
-        "pct": 0.017,
+        "shares": 5180000,
+        "pct": 0.024,
+        "kind": "passive"
+      },
+      {
+        "name": "Vanguard Capital Management",
+        "shares": 2290000,
+        "pct": 0.011,
         "kind": "passive"
       }
     ]
   },
   "treasuries": {
-    "_comment": "The three treasury companies part five points at. HAND-MAINTAINED AND APPROXIMATE: no free feed publishes a cross-company holdings table, so coin counts are rounded to the nearest sensible unit and carry the date they were read. SharpLink's own figure refreshes from its dashboard elsewhere in the app; the number here is only for the side-by-side. Correct these from the companies' filings.",
-    "as_of": "2026-09-01",
+    "_comment": "The three treasury companies part six points at. Coin counts here are the fallback: shell.js replaces them with tracker.json's nightly figures. The descriptions are editorial; correct them from the companies' filings.",
+    "as_of": "2026-12-24",
     "rows": [
       {
         "ticker": "MSTR",
         "name": "Strategy",
         "asset": "BTC",
-        "coins": 650000,
+        "coins": 855000,
         "debt": true,
         "what": "The largest corporate holder of bitcoin, and the company that invented the model.",
         "what_fr": "Le premier détenteur de bitcoin au monde parmi les sociétés cotées, et l'inventeur du modèle.",
@@ -276,31 +262,31 @@
         "ticker": "BMNR",
         "name": "Bitmine Immersion",
         "asset": "ETH",
-        "coins": 3000000,
+        "coins": 6116000,
         "debt": false,
-        "what": "The largest ether treasury, built in under a year.",
-        "what_fr": "La plus grosse trésorerie ether, constituée en moins d'un an.",
-        "funding": "Share issuance only.",
-        "funding_fr": "Émission d'actions uniquement."
+        "what": "The largest ether treasury: 5% of all ether, bought in 17 months.",
+        "what_fr": "La plus grosse trésorerie ether : 5 % de tous les ethers, achetés en 17 mois.",
+        "funding": "New ordinary shares, plus a preferred share paying 9.5% with no repayment date.",
+        "funding_fr": "Nouvelles actions ordinaires, plus une action de préférence à 9,5 % sans date de remboursement."
       },
       {
         "ticker": "SBET",
         "name": "SharpLink Gaming",
         "asset": "ETH",
-        "coins": 891000,
+        "coins": 898600,
         "debt": false,
-        "what": "The second ether treasury, and the one taken apart in part six.",
-        "what_fr": "La deuxième trésorerie ether, et celle décortiquée dans la sixième partie.",
+        "what": "The second ether treasury, and the one taken apart in part seven.",
+        "what_fr": "La deuxième trésorerie ether, et celle décortiquée dans la septième partie.",
         "funding": "Share issuance only, and the holding is staked for an income.",
         "funding_fr": "Émission d'actions uniquement, et la position est mise en jeu pour produire un revenu."
       }
     ]
   },
   "strategy": {
-    "_comment": "Part seven. HAND-MAINTAINED: the coin count, the claims ranking ahead of the common shares and the preferred terms come from company filings and disclosures, none of which has a free feed. STRC's price does refresh, from stockanalysis.com. Correct these from the filings. The maturity, the STRC low and the cash-cover figure below are the same kind of hand-maintained input: they drive the two risk explanations on the comparison and should be corrected from the filings and from the price record.",
-    "as_of": "2026-09-01",
-    "btc_held": 650000,
-    "senior_claims_usd_bn": 14.0,
+    "_comment": "Part eight. The coin count, claims and reserve here are the fallback: shell.js replaces them with tracker.json's nightly reading of the company's dashboard. debt_mostly_due_year is when holders of most of the convertible notes can first ask for cash (puts run from September 2027 to September 2028), not final maturity. The STRC low is the lowest close in our own feed, 26 June 2026. Correct these from the filings.",
+    "as_of": "2026-12-24",
+    "btc_held": 855000,
+    "senior_claims_usd_bn": 18.0,
     "senior_note": "Convertible notes and preferred shares, which are repaid or redeemed before the ordinary shares receive anything.",
     "senior_note_fr": "Obligations convertibles et actions de préférence, remboursées ou rachetées avant que les actions ordinaires ne touchent quoi que ce soit.",
     "strc_par": 100,
@@ -311,10 +297,10 @@
     "drawdown_years": 4,
     "drawdown_note": "The company's own framing of what a forced sale would require: a fall of roughly this size that then stays down for years, rather than a fall on its own.",
     "drawdown_note_fr": "La formulation de la société elle-même sur ce qu'exigerait une vente forcée : une chute de cet ordre qui se prolonge ensuite pendant des années, et non une chute isolée.",
-    "debt_mostly_due_year": 2029,
-    "strc_low_usd": 75,
-    "strc_low_note": "STRC traded down to roughly this level before recovering, when the company showed it could sell bitcoin gradually to fund the dividend.",
-    "strc_low_note_fr": "STRC est descendue jusqu'à environ ce niveau avant de se redresser, lorsque la société a démontré qu'elle pouvait céder du bitcoin progressivement pour financer le dividende.",
+    "debt_mostly_due_year": 2028,
+    "strc_low_usd": 74.57,
+    "strc_low_note": "Lowest close on record, 26 June 2026. The price returned near $100 in early November after a larger cash reserve and about $3.7B of buybacks.",
+    "strc_low_note_fr": "Plus bas de clôture enregistré, le 26 juin 2026. Le cours est revenu près de 100 $ début novembre après une réserve de liquidités accrue et environ 3,7 Md$ de rachats.",
     "cash_cover_years": 2,
     "strc_yield": 0.12,
     "strc_yield_note": "The dividend rate is set by the company and changed when it needs to be. Editorial: the rate is announced monthly and no free feed publishes it.",

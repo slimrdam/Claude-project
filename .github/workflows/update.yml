@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths-ignore:
       - "data.json"
+      - "tracker.json"
       - "README.md"
 
 permissions:
@@ -37,6 +38,13 @@ jobs:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
         run: python update.py
 
+      # The adoption page's feeds. Always exits 0: a source that is down keeps its
+      # previous value and is listed in the file's own "stale" field.
+      - name: Refresh tracker.json
+        run: python tracker.py
+        continue-on-error: true
+        timeout-minutes: 5
+
       # data.json always carries a fresh "generated" stamp, so this commits on every
       # run. That is deliberate: GitHub disables scheduled workflows after 60 days
       # with no repository activity, and a daily commit keeps the cron alive.
@@ -44,7 +52,7 @@ jobs:
         run: |
           git config user.name  "dashboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json tracker.json
           git diff --staged --quiet || git commit -m "data: $(date -u +%Y-%m-%d)"
           git push
 

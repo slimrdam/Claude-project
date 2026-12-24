@@ -1,20 +1,23 @@
 # The debasement trade
 
-A five-part investment thesis published as a live dashboard app on GitHub Pages.
+An eight-part investment thesis published as a live dashboard app on GitHub Pages.
 Every figure that can refresh itself does; everything else carries a visible date.
 
 **https://slimrdam.github.io/Claude-project/**
 
-## The five parts
+## The eight parts
 
 | | Page | What it argues |
 |---|---|---|
 | 00 | `index.html` | Home. Sets the scene, live tickers, routes into the argument. |
 | 01 | `thesis.html` | The case: euro debasement against what the Ethereum network actually settles. |
 | 02 | `allocation.html` | How much. A hypothetical €100,000 portfolio, fully editable. |
-| 03 | `path.html` | The path. ETH and BTC scenario paths to December 2030, with the drawdowns. |
-| 04 | `sentiment.html` | Price against the Crypto Fear & Greed Index, daily since February 2018. |
-| 05 | `sbet.html` | SharpLink (SBET) priced against the ether on its balance sheet. |
+| 03 | `adoption.html` | Adoption. The post-quantum race and AI-agent payments with evidence on both sides, Ethereum's market shares, 19 signals rated by published rules, a relative-value simulator, news and dates. |
+| 04 | `path.html` | The path. ETH and BTC scenario paths to December 2030, with the drawdowns. |
+| 05 | `sentiment.html` | Price against the Crypto Fear & Greed Index, daily since February 2018. |
+| 06 | `sbet.html` | Treasury companies: how they are financed and what the market pays for them. |
+| 07 | `case.html` | SharpLink (SBET) priced against the ether on its balance sheet. |
+| 08 | `strategy.html` | Strategy: MSTR, STRC, and what would force a sale. |
 
 Shared code lives in `assets/`: `app.css` (one dark design system), `i18n.js`
 (the full FR/EN dictionary), `shell.js` (nav, language toggle, formatting, data
@@ -29,7 +32,7 @@ falls back to English and logs rather than rendering blank.
 
 ## Where the numbers come from
 
-**Refreshed automatically** by `update.py`, run by GitHub Actions:
+**Refreshed automatically** by `update.py` into `data.json`, run by GitHub Actions:
 
 | Figure | Source |
 |---|---|
@@ -40,7 +43,28 @@ falls back to English and logs rather than rendering blank.
 | Fear & Greed latest reading | alternative.me |
 | Fear & Greed full history and 8 years of daily prices | fetched live in the browser on the sentiment page, refreshed every 5 minutes |
 
-The market feeds are **non-fatal**: if the ECB or DefiLlama is down, the run
+**Also refreshed automatically**, by `tracker.py` into `tracker.json`. It never
+fails the job: a source that is down keeps its previous value and is listed in
+the file's `stale` field.
+
+| Figure | Source |
+|---|---|
+| Market values and supply, treasury holdings | CoinGecko |
+| Stablecoins, DeFi, fees, x402 agent payments | DefiLlama |
+| Staked ether, issuance, base fee | ultrasound.money |
+| Active addresses and transactions, with layer twos | growthepie |
+| US spot fund flows | Farside |
+| Strategy's bitcoin, debt, preferred shares, dollar reserve | strategy.com |
+| Fed target range, Treasury yields | New York Fed, US Treasury |
+| Bitcoin's average purchase price | bitcoin-data.com |
+| Euro-area inflation | Eurostat |
+| Status line of the main upgrade proposals | ethereum/EIPs, bitcoin/bips |
+
+`shell.js` merges it over `data.json` when a page loads (`enrich`). Inflation is
+the case that matters: the ECB series `update.py` reads ended in December 2025,
+when Eurostat changed its classification, so the newer Eurostat reading replaces it.
+
+The `update.py` market feeds are **non-fatal**: if the ECB or DefiLlama is down, the run
 keeps the previous value, records it in `market.stale`, and the app shows a
 banner. Only the SBET and crypto price feeds can fail the job, because those are
 what the dashboard is actually for.
@@ -51,7 +75,8 @@ what the dashboard is actually for.
 |---|---|
 | `config.json` | SharpLink's ether held and share count, from company filings. Staleness banner after 30 days. |
 | `assumptions.json` | The canonical price targets every page reads, so they cannot drift apart. |
-| `notes.json` | Editorial: allocator quotes, adoption figures, ETH/BTC historical averages. Each block carries its own `as_of`. |
+| `notes.json` | Editorial: allocator quotes, forecasts, treasury companies, ETH/BTC historical averages. Each block carries its own `as_of`. |
+| `adoption.json` | Editorial half of the adoption page: targets, evidence, events, calendar, with sources. Shown as soon as it is published. |
 | `scenarios.json` | The drawn scenario paths. Illustrative, not forecasts. |
 
 Do not edit `data.json` — it is generated, and it carries history further back
@@ -59,10 +84,10 @@ than CoinGecko's free window reaches.
 
 ## The scenario paths
 
-`scenarios.json` holds 52 monthly points per asset per case, September 2026 to
-December 2030. The September 2026 – December 2027 ether candles are authored
-OHLC; everything after is a monthly close from which the page derives a
-deterministic candle, so the file stays editable by hand.
+`scenarios.json` holds 49 monthly points per asset per case, December 2026 to
+December 2030, written by `node tools/draw_paths.js <eth> <btc> <date>` from a
+few waypoints per path. The 2030 targets come from `assumptions.json`. `previous`
+keeps the outgoing drawing's anchor and expectation, and the page states how it fared.
 
 These are drawings, not predictions. Live spot is plotted over them and the page
 states how far price has drifted from the anchor it was drawn at. Past 25% drift
@@ -70,12 +95,9 @@ it says so in a banner — that is the signal to re-author the early months.
 
 ## Schedule
 
-`15 22 * * 2-6` — 22:15 UTC, Tuesday to Saturday. Note this is one day offset
-from the US close it is meant to follow: Monday's session is not picked up until
-Tuesday evening, and Saturday's run adds nothing. `1-5` would track the sessions
-properly.
+`15 22 * * 1-5`: 22:15 UTC, Monday to Friday, about two hours after the US close.
 
-The job commits `data.json` on every run even when nothing moved. That is
+The job commits `data.json` and `tracker.json` on every run even when nothing moved. That is
 deliberate: GitHub disables scheduled workflows after 60 days of repository
 inactivity, and a daily commit keeps the cron alive.
 

@@ -7,7 +7,7 @@ const fs = require("fs");
 const [ethSpot, btcSpot, authored] = [+process.argv[2], +process.argv[3], process.argv[4]];
 if (!ethSpot || !btcSpot || !authored) { console.error("usage: draw_paths.js eth btc date"); process.exit(1); }
 const A = JSON.parse(fs.readFileSync("assumptions.json")).cases;
-const SC = JSON.parse(fs.readFileSync("scenarios.json"));
+const SC = JSON.parse(fs.readFileSync("scenarios.json")), OLD = JSON.parse(fs.readFileSync("scenarios.json"));
 
 const months = [];
 for (let y = 2026, m = 12; y < 2031; m === 12 ? (y++, m = 1) : m++) months.push(`${y}-${String(m).padStart(2, "0")}`);
@@ -54,8 +54,8 @@ const WAY = {
     bull: [[0,btcSpot],[2,43500],[6,71000],[8,56000],[14,104000],[17,79000],[24,150000],[27,110000],[34,228000],[39,138000],[LAST,A.bull.btc_usd]] } };
 
 const NOTE = [
-  ["The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and the low is approached a second time.",
-   "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et le point bas est approché une seconde fois."],
+  ["The first recovery fails. Coins bought during the December fall are sold as soon as they are back in profit, and much of the ground regained is lost.",
+   "La première reprise échoue. Les jetons achetés pendant la chute de décembre sont vendus dès leur retour en gain, et une bonne part du terrain repris est reperdue."],
   ["The months around the bitcoin halving. Expectations run ahead of the event and unwind after it.",
    "Les mois qui entourent le halving de bitcoin. Les attentes devancent l'événement, puis se dégonflent."],
   ["A leverage flush in a rising market: violent, with no particular news behind it, and largely over within a quarter.",
@@ -80,7 +80,11 @@ for (const a of ["eth", "btc"]) for (const k of ["base", "bull"]) {
   console.log(a, k, corr.map(c => `${c.label} ${c.hi}→${c.lo} -${((1 - c.lo / c.hi) * 100).toFixed(0)}%`).join(" | "));
 }
 if (!SC.previous) SC.previous = [];
-if (SC.authored !== authored) SC.previous.push({ authored: SC.authored, anchor: SC.anchor });
+if (SC.authored !== authored) {
+  /* what the outgoing drawing expected for the month this one starts in */
+  const i = OLD.months.indexOf(months[0]), at = a => ({ base: OLD[a].base.closes[i], bull: OLD[a].bull.closes[i] });
+  SC.previous.push({ authored: SC.authored, anchor: SC.anchor, ...(i < 0 ? {} : { expected: { month: months[0], eth: at("eth"), btc: at("btc") } }) });
+}
 SC.authored = authored; SC.anchor = { eth: ethSpot, btc: btcSpot };
 SC.months = months; SC.authored_ohlc_months = 0;
 SC._comment = "Illustrative scenario paths, not forecasts. Written by tools/draw_paths.js from a few waypoints per path; each month is a close from which the page derives a deterministic candle. Live spot is drawn against these so drift from the anchor is visible rather than hidden. `previous` keeps the anchors of earlier drawings, so the page can show how they fared. French copy sits in *_fr fields and in a fourth element on each rail.";

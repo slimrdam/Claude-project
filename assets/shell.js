@@ -10,11 +10,12 @@ const PAGES = [
   { id: "home",       href: "index.html",      n: "00", key: "nav.home" },
   { id: "thesis",     href: "thesis.html",     n: "01", key: "nav.thesis" },
   { id: "allocation", href: "allocation.html", n: "02", key: "nav.allocation" },
-  { id: "path",       href: "path.html",       n: "03", key: "nav.path" },
-  { id: "sentiment",  href: "sentiment.html",  n: "04", key: "nav.sentiment" },
-  { id: "sbet",       href: "sbet.html",       n: "05", key: "nav.sbet" },
-  { id: "case",       href: "case.html",       n: "06", key: "nav.case" },
-  { id: "strategy",   href: "strategy.html",   n: "07", key: "nav.strategy" }
+  { id: "adoption",   href: "adoption.html",   n: "03", key: "nav.adoption" },
+  { id: "path",       href: "path.html",       n: "04", key: "nav.path" },
+  { id: "sentiment",  href: "sentiment.html",  n: "05", key: "nav.sentiment" },
+  { id: "sbet",       href: "sbet.html",       n: "06", key: "nav.sbet" },
+  { id: "case",       href: "case.html",       n: "07", key: "nav.case" },
+  { id: "strategy",   href: "strategy.html",   n: "08", key: "nav.strategy" }
 ];
 
 /* ---------------------------------------------------------------- formatting */
@@ -80,11 +81,42 @@ function loadJSON(path) {
 /* data.json carries assumptions once the workflow has rebuilt it; until then,
    and if that ever regresses, fall back to reading assumptions.json directly so
    the pages render rather than blanking. */
+let ready = null;
 function loadData() {
-  return loadJSON("data.json").then(d => {
-    if (d.assumptions) return d;
-    return loadJSON("assumptions.json").then(a => { d.assumptions = a; return d; });
-  });
+  if (!ready) ready = Promise.all([loadJSON("data.json"), loadJSON("tracker.json").catch(() => null)])
+    .then(([d, T]) => {
+      enrich(d, T);
+      if (d.assumptions) return d;
+      return loadJSON("assumptions.json").then(a => { d.assumptions = a; return d; });
+    });
+  return ready;
+}
+/* tracker.json is the second, optional feed (tracker.py). Where it holds a newer
+   reading of something the pages already draw, it replaces the older one here, in
+   one place, and marks it so the page can say where the figure came from:
+   inflation, because the ECB series behind data.json ended in December 2025, and
+   the treasury companies' holdings, which used to be typed in by hand. */
+function enrich(d, T) {
+  if (!T) return;
+  d.tracker = T;
+  const m = d.market || (d.market = {}), n = d.notes || {};
+  if (T.hicp && (!m.hicp || T.hicp.index_date > m.hicp.index_date)) m.hicp = T.hicp;
+  const s = T.strategy, g = n.strategy;
+  if (s && g && (!g.as_of || s.as_of >= g.as_of)) {
+    g.btc_held = s.btc;
+    g.senior_claims_usd_bn = s.debt + s.pref;
+    g.debt_usd_bn = s.debt; g.pref_usd_bn = s.pref; g.usd_bn = s.usd; g.cover_months = s.months;
+    g.as_of = s.as_of; g.live = true;
+  }
+  const tw = n.treasuries, held = T.treasuries;
+  if (tw && tw.rows && held) {
+    const by = {};
+    ["btc", "eth"].forEach(k => ((held[k] || {}).top || []).forEach(r => { by[r[1]] = r[2]; }));
+    if (s) by.MSTR = s.btc;
+    if (d.config && d.config.eth_held) by.SBET = d.config.eth_held;
+    tw.rows.forEach(r => { if (by[r.ticker]) r.coins = by[r.ticker]; });
+    if (T.fetched && T.fetched.treasuries) { tw.as_of = T.fetched.treasuries; tw.live = true; }
+  }
 }
 const loadScenarios = () => loadJSON("scenarios.json");
 

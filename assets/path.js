@@ -1,5 +1,5 @@
 /* =============================================================================
-   Part three: the rocky path to the part-two targets, ETH and BTC, to Dec 2030.
+   Part four: the rocky path to the part-two targets, ETH and BTC, to Dec 2030.
    Candles for the authored months come from scenarios.json verbatim; the rest
    are derived deterministically from the monthly closes, so the file stays
    editable by hand. Live spot is drawn over the top: the scenario is a drawing,
@@ -153,7 +153,7 @@ function draw() {
     });
   }
 
-  /* x axis — every 4th month keeps 52 labels readable */
+  /* x axis — every 4th month keeps the labels readable */
   SC.months.forEach((m, i) => {
     if (i % 4) return;
     const tx = el("text", {x:cx(i), y:M.t+PH+20, "text-anchor":"middle", class:"axis"});
@@ -264,6 +264,12 @@ function driftBox() {
   $("anchornote").textContent = t("pa.anchor.note", {
     date: S.date(SC.authored), asset: t("common."+asset),
     anchor: money(anchor), now: money(sp), drift: S.signed(drift,1)});
+  /* the drawing this one replaced, and how it did: `previous` in scenarios.json */
+  const pv = (SC.previous || []).slice(-1)[0], e = pv && pv.expected && pv.expected[asset];
+  $("prevnote").textContent = e ? t("pa.prev", {
+    date: S.date(pv.authored), asset: t("common."+asset), from: money(pv.anchor[asset]),
+    lo: money(e.base), hi: money(e.bull), now: money(anchor),
+    gap: S.pct(1 - anchor / Math.min(e.base, e.bull), 0)}) : "";
   $("drift").innerHTML = Math.abs(drift)*100 > SC.drift_warn_pct
     ? `<div class="banner">${t("pa.anchor.warn",{pct:SC.drift_warn_pct+" %"})}</div>` : "";
 }

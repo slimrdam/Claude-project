@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adoption — the debasement trade</title>
+<meta name="theme-color" content="#0a0e17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .nextlink{display:inline-block;margin-top:34px;font-family:var(--display);font-weight:600;font-size:16px}
+  /* target windows, 2027 to 2036, one row per network */
+  .race{display:flex;flex-direction:column}
+  .race .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;padding:13px 0;
+    border-top:1px solid var(--rule-soft)}
+  .race .r:first-child{border-top:0;padding-top:0;padding-bottom:6px}
+  .race .who{font-size:13.5px;font-weight:600}
+  .race .lane{position:relative;height:24px;background:var(--rule-soft);border-radius:4px}
+  .race .lane i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:6px}
+  .race .lane i.open{background-image:repeating-linear-gradient(115deg,transparent 0 5px,rgba(10,14,23,.55) 5px 10px)}
+  .race .lane span{position:absolute;top:3px;font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--ink)}
+  .race .st{grid-column:2;font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:3px 0 0;max-width:none}
+  .race .yrs{position:relative;height:16px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+  .race .yrs span{position:absolute;transform:translateX(-50%)}
+  .race .yrs span:first-child{transform:none}
+  @media (max-width:620px){ .race .r{grid-template-columns:1fr} .race .st{grid-column:1} }
+  ul.pts{margin:10px 0 0;padding:0;list-style:none}
+  ul.pts li{font-size:13px;color:var(--ink-2);line-height:1.55;padding:9px 0;border-top:1px solid var(--rule-soft)}
+  ul.pts li:first-child{border-top:0}
+  .src{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  .src:hover{color:var(--ink)}
+  .settle{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-top:14px}
+  /* tally: three states, one bar */
+  .tally{display:flex;gap:2px;height:16px;border-radius:5px;overflow:hidden;margin:4px 0 12px}
+  .tally i{display:block}
+  .sigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .sig{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--c);
+    border-radius:var(--r);padding:12px 14px}
+  .sig summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+  .sig summary::-webkit-details-marker{display:none}
+  .sig .nm{font-size:13.5px;font-weight:600}
+  .sig .vl{font-family:var(--mono);font-size:13px;font-weight:600;text-align:right}
+  .sig .ru{font-size:12px;color:var(--ink-3);line-height:1.45}
+  .sig .stt{font-family:var(--mono);font-size:10.5px;color:var(--c);text-align:right;white-space:nowrap}
+  .sig p{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule-soft)}
+  @media (max-width:760px){ .sigs{grid-template-columns:1fr} }
+  .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+  .chain .cell{background:var(--panel);padding:14px 14px 13px;position:relative}
+  .chain .tk{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em}
+  .chain .pv{font-family:var(--display);font-size:20px;font-weight:600;margin:6px 0 5px}
+  .chain .xx{font-size:12px;color:var(--ink-2);line-height:1.5}
+  @media (max-width:820px){ .chain{grid-template-columns:1fr} }
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+  .sim label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+  .sim label b{font-family:var(--mono);color:var(--ink)}
+  .sim .ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+  .sim .out{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}
+  .sim .out .big{font-family:var(--display);font-size:28px;font-weight:600}
+  @media (max-width:620px){ .sim{grid-template-columns:1fr} }
+  .feed{display:flex;flex-direction:column}
+  .feed .e{display:grid;grid-template-columns:104px minmax(0,1fr);gap:3px 16px;padding:11px 0;
+    border-top:1px solid var(--rule-soft);font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+  .feed .e:first-child{border-top:0;padding-top:2px}
+  .feed .d{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:2px}
+  .feed .d b{display:block;color:var(--accent);font-weight:600}
+  @media (max-width:520px){ .feed .e{grid-template-columns:1fr} .feed .d b{display:inline;margin-left:8px} }
+</style>
+</head>
+<body>
+<main class="wrap page">
+  <p class="eyebrow" data-i18n="ad.eyebrow"></p>
+  <h1 data-i18n="ad.h1"></h1>
+  <p class="lede" data-i18n-html="ad.lede" style="margin-top:14px"></p>
+  <div id="stale"></div>
+  <div class="strip g4" id="top" style="margin-top:20px"></div>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.pq"></h2>
+    <p class="lede" data-i18n-html="ad.s.pq.lede"></p>
+    <div class="panel" style="margin-top:16px"><div class="race" id="race"></div></div>
+    <p class="note dim" data-i18n="ad.race.note" style="margin-top:10px"></p>
+    <div class="cases" id="pqcases" style="margin-top:16px"></div>
+    <p class="note settle" id="pqsettle"></p>
+  </section>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.ai"></h2>
+    <p class="lede" data-i18n-html="ad.s.ai.lede"></p>
+    <div class="strip g3" id="aifigs" style="margin-top:16px"></div>
+    <div class="chartbox" style="margin-top:12px">
+      <div class="readout" id="airead"></div>
+      <svg id="aichart" class="chart" role="img"></svg>
+    </div>
+    <p class="note dim" id="ainote" style="margin-top:10px"></p>
+    <div class="cases" id="aicases" style="margin-top:16px"></div>
+    <p class="note settle" id="aisettle"></p>
+  </section>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.eng"></h2>
+    <p class="lede" data-i18n-html="ad.s.eng.lede"></p>
+    <div class="strip g3" id="flip" style="margin-top:16px"></div>
+    <div class="panel" style="margin-top:12px"><div class="bars" id="engines"></div></div>
+    <p class="note" id="engnote" style="margin-top:14px"></p>
+    <p class="note" id="banks" style="margin-top:10px"></p>
+  </section>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.sig"></h2>
+    <p class="lede" data-i18n="ad.s.sig.lede"></p>
+    <div class="panel" style="margin-top:16px">
+      <div class="tally" id="tally"></div>
+      <div class="legend" id="tallykey" style="margin:0"></div>
+      <p class="note" id="verdict" style="margin:12px 0 0"></p>
+    </div>
+    <div class="toolrow">
+      <div class="seg" id="fstate" role="group"></div>
+      <div class="seg" id="fpillar" role="group"></div>
+    </div>
+    <div class="sigs" id="sigs"></div>
+  </section>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.rel"></h2>
+    <p class="lede" data-i18n="ad.s.rel.lede"></p>
+    <div class="chain" id="chain" style="margin-top:16px"></div>
+    <h3 data-i18n="ad.sim.t" style="margin-top:26px"></h3>
+    <p class="note" data-i18n="ad.sim.d" style="margin-top:6px"></p>
+    <div class="panel sim" style="margin-top:12px">
+      <div><label for="smnav"><span data-i18n="ad.sim.mnav"></span><b id="vmnav"></b></label>
+        <input type="range" id="smnav" min="0.4" max="2" step="0.01">
+        <div class="ends"><span id="mnav0"></span><span id="mnav1"></span></div></div>
+      <div><label for="sratio"><span data-i18n="ad.sim.ratio"></span><b id="vratio"></b></label>
+        <input type="range" id="sratio" min="0.015" max="0.17" step="0.0005">
+        <div class="ends"><span id="ratio0"></span><span id="ratio1"></span></div></div>
+      <div class="out"><span class="big" id="simout"></span><span class="note" id="simread"></span></div>
+    </div>
+    <div class="toolrow"><div class="seg" id="presets" role="group"></div></div>
+    <p class="note dim" data-i18n="ad.sim.note" style="margin-top:12px"></p>
+  </section>
+
+  <section class="sec">
+    <h2 data-i18n="ad.s.cal"></h2>
+    <div class="panel" style="margin-top:14px"><div class="feed" id="calendar"></div></div>
+    <h2 data-i18n="ad.s.news" style="margin-top:34px"></h2>
+    <div class="panel" style="margin-top:14px"><div class="feed" id="events"></div></div>
+    <p class="note dim" id="srcnote" style="margin-top:12px"></p>
+  </section>
+
+  <a class="nextlink" href="path.html" data-i18n="ad.next"></a>
+</main>
+<script src="assets/i18n.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/adoption.js"></script>
+</body>
+</html>

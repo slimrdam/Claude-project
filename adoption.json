@@ -1,0 +1,490 @@
+{
+ "_comment": "Editorial half of the adoption page (part three). NOT auto-refreshed; tracker.json holds the live half. Every block carries its own as_of and the page prints it. Bilingual: *_fr fields are the French copy. In `race`, from/to are decimal years for the target window; to:null means no date has been published. In `signals`, `state` is good / flat / bad and is set by hand against the rule printed on the page.",
+ "as_of": "2026-12-24",
+ "race": [
+  {
+   "who": "Ethereum, accounts",
+   "who_fr": "Ethereum, comptes",
+   "kind": "eth",
+   "from": 2027.0,
+   "to": 2027.5,
+   "target": "Q1 to Q2 2027",
+   "target_fr": "T1 à T2 2027",
+   "status": "Hegotá upgrade, limited to this purpose on 10 December. The foundation favours Q1, its public plan says first half. No date is final.",
+   "status_fr": "Mise à jour Hegotá, limitée à cet objet le 10 décembre. La fondation vise le T1, son plan public indique le premier semestre. Aucune date n'est arrêtée.",
+   "src": [
+    "pq.ethereum.org",
+    "https://pq.ethereum.org/plan/"
+   ]
+  },
+  {
+   "who": "Ethereum, validators",
+   "who_fr": "Ethereum, validateurs",
+   "kind": "eth",
+   "from": 2027.25,
+   "to": 2028.0,
+   "target": "By end-2027",
+   "target_fr": "D'ici fin 2027",
+   "status": "A later upgrade, Izar. The lead proposal (EIP-8558) is still a draft.",
+   "status_fr": "Une mise à jour ultérieure, Izar. La proposition principale (EIP-8558) est encore un brouillon.",
+   "src": [
+    "pq.ethereum.org",
+    "https://pq.ethereum.org/briefs/pq-orbit/"
+   ]
+  },
+  {
+   "who": "Solana",
+   "who_fr": "Solana",
+   "kind": "alt",
+   "from": 2027.24,
+   "to": 2028.0,
+   "target": "31 March to end-2027",
+   "target_fr": "31 mars à fin 2027",
+   "status": "Recovery keys first, validator votes by the end of the year.",
+   "status_fr": "Les clés de secours d'abord, les votes des validateurs d'ici la fin de l'année.",
+   "src": [
+    "crypto.news",
+    "https://crypto.news/solana-tron-post-quantum-security-upgrade-2027/"
+   ]
+  },
+  {
+   "who": "Bitcoin",
+   "who_fr": "Bitcoin",
+   "kind": "btc",
+   "from": 2027.08,
+   "to": null,
+   "target": "Drafts by end-January",
+   "target_fr": "Brouillons d'ici fin janvier",
+   "status": "Nine developers aim to publish draft proposals. No activation date exists, and changing bitcoin's rules takes near-unanimous agreement.",
+   "status_fr": "Neuf développeurs visent la publication de brouillons. Aucune date d'activation n'existe, et modifier les règles du bitcoin exige un accord quasi unanime.",
+   "src": [
+    "KuCoin",
+    "https://www.kucoin.com/blog/bitcoin-shrincs-bip-363-post-quantum-signatures"
+   ]
+  },
+  {
+   "who": "Banks, critical systems",
+   "who_fr": "Banques, systèmes critiques",
+   "kind": "bank",
+   "from": 2030.0,
+   "to": 2033.0,
+   "target": "2030 to 2032",
+   "target_fr": "2030 à 2032",
+   "status": "G7 roadmap, non-binding. Germany's BaFin asks for a plan by 30 June 2027 and critical systems by end-2030.",
+   "status_fr": "Feuille de route du G7, non contraignante. La BaFin allemande demande un plan d'ici le 30 juin 2027 et les systèmes critiques d'ici fin 2030.",
+   "src": [
+    "Global Fin Reg Blog",
+    "https://www.globalfinregblog.com/2026/12/german-bafin-publishes-supervisory-notice-on-post-quantum-cryptography/"
+   ]
+  },
+  {
+   "who": "Banks, everything",
+   "who_fr": "Banques, ensemble",
+   "kind": "bank",
+   "from": 2033.0,
+   "to": 2036.0,
+   "target": "By end-2035",
+   "target_fr": "D'ici fin 2035",
+   "status": "US standards retire today's signatures after 2030 and forbid them after 2035. No binding deadline applies to US banks.",
+   "status_fr": "Les normes américaines déconseillent les signatures actuelles après 2030 et les interdisent après 2035. Aucune échéance contraignante ne vise les banques américaines.",
+   "src": [
+    "PostQuantum",
+    "https://postquantum.com/security-pqc/g7-postquantum-roadmap-pqc/"
+   ]
+  }
+ ],
+ "pqai": {
+  "for": [
+   {
+    "text": "On published targets, Ethereum accounts migrate three to eight years before bank systems do.",
+    "text_fr": "Selon les calendriers publiés, les comptes Ethereum migrent trois à huit ans avant les systèmes bancaires.",
+    "src": [
+     "PostQuantum",
+     "https://postquantum.com/security-pqc/g7-postquantum-roadmap-pqc/"
+    ]
+   },
+   {
+    "text": "The urgency is official. On 2 December the White House, NSA and CISA said AI companies had made discoveries affecting some cryptography in use. They saw no immediate widespread threat, but told national-security systems to accelerate.",
+    "text_fr": "L'urgence est officielle. Le 2 décembre, la Maison-Blanche, la NSA et la CISA ont indiqué que des sociétés d'IA avaient fait des découvertes touchant certains systèmes cryptographiques en usage. Elles n'y voyaient pas de menace immédiate généralisée, mais ont demandé aux systèmes de sécurité nationale d'accélérer.",
+    "src": [
+     "Bitcoin Magazine",
+     "https://bitcoinmagazine.com/news/white-house-nsa-ai-cryptography-not-threat"
+    ]
+   },
+   {
+    "text": "The scope was cut to protect the date: some twenty other proposals were moved out of Hegotá.",
+    "text_fr": "Le périmètre a été réduit pour tenir la date : une vingtaine d'autres propositions ont été retirées de Hegotá.",
+    "src": [
+     "Ethereum Institutional",
+     "https://ethereuminstitutional.org/insights/hegota-narrows-to-post-quantum"
+    ]
+   }
+  ],
+  "against": [
+   {
+    "text": "A target is not a delivery. Glamsterdam has to ship first, on 26 January, and Hegotá has no mainnet date.",
+    "text_fr": "Un objectif n'est pas une livraison. Glamsterdam doit d'abord sortir, le 26 janvier, et Hegotá n'a pas de date de lancement.",
+    "src": [
+     "pq.ethereum.org",
+     "https://pq.ethereum.org/briefs/acde251/"
+    ]
+   },
+   {
+    "text": "The upgrade makes migration possible, it does not perform it. Every account holder still has to change keys, and validators follow in a later upgrade.",
+    "text_fr": "La mise à jour rend la migration possible, elle ne l'effectue pas. Chaque titulaire de compte devra encore changer de clés, et les validateurs suivent dans une mise à jour ultérieure.",
+    "src": [
+     "pq.ethereum.org",
+     "https://pq.ethereum.org/plan/"
+    ]
+   },
+   {
+    "text": "Banks can replace keys centrally and reverse a fraudulent transfer. A public chain can do neither, so it needs to be early simply to be as safe.",
+    "text_fr": "Une banque peut remplacer ses clés de façon centralisée et annuler un virement frauduleux. Une blockchain publique ne peut faire ni l'un ni l'autre : elle doit être en avance pour être simplement aussi sûre."
+   },
+   {
+    "text": "No machine able to break these signatures exists today. If the threat recedes, so does the premium for being first.",
+    "text_fr": "Aucune machine capable de casser ces signatures n'existe aujourd'hui. Si la menace recule, la prime au premier arrivé recule avec elle."
+   }
+  ],
+  "settle": "The specification freeze targeted for 29 December, then a Hegotá mainnet date. A slip beyond the first half of 2027 would weaken the argument; a clean launch would leave it with adoption by users as the only open question.",
+  "settle_fr": "Le gel des spécifications visé pour le 29 décembre, puis une date de lancement de Hegotá. Un report au-delà du premier semestre 2027 affaiblirait l'argument ; un lancement réussi ne laisserait ouverte que la question de l'adoption par les utilisateurs."
+ },
+ "agents": {
+  "for": [
+   {
+    "text": "Software cannot open a bank account but can hold a wallet. Nearly all of these payments settle in dollars issued as tokens, and 98% are under ten cents, a size cards cannot process at a profit.",
+    "text_fr": "Un logiciel ne peut pas ouvrir de compte bancaire mais peut détenir un portefeuille. La quasi-totalité de ces paiements se règle en dollars tokenisés, et 98 % sont inférieurs à dix centimes, un montant que la carte ne peut pas traiter avec profit.",
+    "src": [
+     "Paymentscan",
+     "https://paymentscan.xyz/agentic/x402"
+    ]
+   },
+   {
+    "text": "The number of payments is growing: it doubled to 68 million in the third quarter of 2026.",
+    "text_fr": "Le nombre de paiements progresse : il a doublé au troisième trimestre 2026, à 68 millions.",
+    "src": [
+     "Fireblocks",
+     "https://www.fireblocks.com/blog/agent-economy-numbers-x402-data"
+    ]
+   },
+   {
+    "text": "Google, Visa, Mastercard, Stripe and Coinbase are all building for it, which makes the demand credible whoever wins.",
+    "text_fr": "Google, Visa, Mastercard, Stripe et Coinbase développent tous pour cet usage, ce qui rend la demande crédible quel que soit le gagnant."
+   }
+  ],
+  "against": [
+   {
+    "text": "The dollars are tiny. The best month on record is under $20M, against hundreds of billions in stablecoins outstanding.",
+    "text_fr": "Les montants sont minuscules. Le meilleur mois enregistré reste sous 20 M$, contre des centaines de milliards de stablecoins en circulation.",
+    "src": [
+     "Paymentscan",
+     "https://paymentscan.xyz/agentic/x402"
+    ]
+   },
+   {
+    "text": "Much of the count is not commerce. Chainalysis attributes a large part of the early volume to meme-coin farming, and counts differ widely between trackers.",
+    "text_fr": "Une bonne part du décompte n'est pas du commerce. Chainalysis attribue une large part des premiers volumes à la chasse aux memecoins, et les décomptes varient fortement d'un outil à l'autre.",
+    "src": [
+     "Chainalysis",
+     "https://www.chainalysis.com/blog/x402-agentic-payments-adoption/"
+    ]
+   },
+   {
+    "text": "Most of it settles on Base, an Ethereum layer two, and on rival chains. Very little of the fee reaches ether holders.",
+    "text_fr": "L'essentiel se règle sur Base, une couche 2 d'Ethereum, et sur des chaînes concurrentes. Une part infime des frais parvient aux détenteurs d'ether."
+   },
+   {
+    "text": "Cards remain the default for agents buying from ordinary merchants.",
+    "text_fr": "La carte reste la norme pour les agents qui achètent auprès de commerçants classiques."
+   }
+  ],
+  "settle": "Dollars settled, not payments counted. Sustained months above $100M, from buyers other than traders, would mean the use has left the testing stage.",
+  "settle_fr": "Les dollars réglés, et non le nombre de paiements. Plusieurs mois de suite au-dessus de 100 M$, provenant d'acheteurs qui ne sont pas des traders, indiqueraient que l'usage a dépassé le stade du test."
+ },
+ "banks": {
+  "text": "Banks are not standing still, and not all of them are choosing public chains. JPMorgan issues its deposit token on Ethereum for approved clients. Swift's shared ledger and the network planned by The Clearing House for 2027 are private. The more settlement those keep, the less of this argument reaches ether.",
+  "text_fr": "Les banques ne restent pas immobiles, et toutes ne choisissent pas les blockchains publiques. JPMorgan émet son jeton de dépôt sur Ethereum pour des clients agréés. Le registre partagé de Swift et le réseau prévu par The Clearing House pour 2027 sont privés. Plus ceux-ci gardent de règlements, moins cet argument profite à l'ether.",
+  "src": [
+   [
+    "Bloomberg",
+    "https://www.bloomberg.com/news/articles/2026-10-19/jpmorgan-brings-deposit-token-jpm-coin-to-ethereum-for-institutional-clients"
+   ],
+   [
+    "Tech Times",
+    "https://www.techtimes.com/articles/320111/20260710/swifts-blockchain-ledger-goes-live-17-banks-pilot-24-7-settlement.htm"
+   ],
+   [
+    "Forbes",
+    "https://www.forbes.com/sites/digital-assets/2026/07/28/americas-biggest-banks-are-building-one-deposit-token-history-is-the-hard-part/"
+   ]
+  ]
+ },
+ "engines": {
+  "rwa": {
+   "share": 0.38,
+   "as_of": "2026-12-23",
+   "total_usd_bn": 51,
+   "src": [
+    "Crypto Reporter",
+    "https://www.crypto-reporter.com/news/fidelity-flags-ethereums-q1-2027-post-quantum-pivot-as-tokenised-assets-hit-19-4-billion-134728/"
+   ],
+   "note": "Fidelity counts $19.4B on Ethereum. Published shares run from 36.5% to 51%, depending on whether layer twos are included and which assets count.",
+   "note_fr": "Fidelity recense 19,4 Md$ sur Ethereum. Les parts publiées vont de 36,5 % à 51 % selon que les couches 2 sont incluses et selon les actifs retenus."
+  },
+  "etf": {
+   "share": 0.325,
+   "as_of": "2026-12-23",
+   "note": "Share of the ether held by US spot funds that is staked. BlackRock's largest fund, ETHA, is not.",
+   "note_fr": "Part de l'ether détenu par les fonds américains au comptant qui est mise en staking. Le plus gros fonds de BlackRock, ETHA, ne l'est pas."
+  }
+ },
+ "signals": {
+  "pce": {
+   "value": 0.034,
+   "as_of": "2026-11-30",
+   "state": "bad",
+   "src": [
+    "Compound",
+    "https://compound.ie/news/us-pce-inflation-november-2026-core-3-4-bea/"
+   ]
+  },
+  "claims": {
+   "value": 181,
+   "as_of": "2026-12-24",
+   "state": "bad"
+  },
+  "pq_eth": {
+   "state": "flat",
+   "as_of": "2026-12-24",
+   "src": [
+    "pq.ethereum.org",
+    "https://pq.ethereum.org/briefs/acde251/"
+   ]
+  },
+  "pq_btc": {
+   "state": "bad",
+   "as_of": "2026-12-24",
+   "src": [
+    "KuCoin",
+    "https://www.kucoin.com/blog/bitcoin-shrincs-bip-363-post-quantum-signatures"
+   ]
+  },
+  "law": {
+   "state": "good",
+   "as_of": "2026-12-23",
+   "src": [
+    "Cointelegraph",
+    "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
+   ]
+  }
+ },
+ "exposed_btc": {
+  "lo": 5.61,
+  "hi": 6.35,
+  "as_of": "2026-12-21",
+  "src": [
+   [
+    "Bitcoin.com News",
+    "https://news.bitcoin.com/security/quantum-exposed-bitcoin-falls-1-56-million-btc-30-days/"
+   ],
+   [
+    "The Block",
+    "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "date": "2026-12-23",
+   "tag": "law",
+   "text": "The US Treasury publishes the final rule letting states supervise stablecoin issuers under $10B. It takes effect on 18 January.",
+   "text_fr": "Le Trésor américain publie la règle finale qui permet aux États de superviser les émetteurs de stablecoins sous 10 Md$. Elle entre en vigueur le 18 janvier.",
+   "src": [
+    "Cointelegraph",
+    "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "tag": "pq",
+   "text": "A letter from members of Congress presses US banks to start replacing vulnerable cryptography. It sets no deadline.",
+   "text_fr": "Une lettre de membres du Congrès presse les banques américaines de commencer à remplacer la cryptographie vulnérable. Elle ne fixe aucune échéance.",
+   "src": [
+    "Payment Expert",
+    "https://paymentexpert.com/2026/12/23/post-quantum-cryptography-us-congress"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "tag": "eth",
+   "text": "Bitmine reaches 5% of all ether after 17 months of buying.",
+   "text_fr": "Bitmine atteint 5 % de l'ensemble des ethers après 17 mois d'achats.",
+   "src": [
+    "The Block",
+    "https://www.theblock.co/news/markets/2026-12-21-tom-lees-bitmine-reaches-5-of-ethereum-supply-goal-after-17-months-of-relentless-buying-456310"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "tag": "btc",
+   "text": "Bitcoin held in addresses exposed to a future quantum computer falls to 5.61M, from 7.17M a month earlier, as exchanges move their reserves.",
+   "text_fr": "Le bitcoin détenu dans des adresses exposées à un futur ordinateur quantique tombe à 5,61 M, contre 7,17 M un mois plus tôt : les plateformes déplacent leurs réserves.",
+   "src": [
+    "Bitcoin.com News",
+    "https://news.bitcoin.com/security/quantum-exposed-bitcoin-falls-1-56-million-btc-30-days/"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "pq",
+   "text": "Ethereum developers cut Hegotá down to post-quantum account migration.",
+   "text_fr": "Les développeurs d'Ethereum réduisent Hegotá à la migration post-quantique des comptes.",
+   "src": [
+    "Ethereum Institutional",
+    "https://ethereuminstitutional.org/insights/hegota-narrows-to-post-quantum"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "tag": "macro",
+   "text": "The Federal Reserve raises its rate to 4.00–4.25%, its second increase of the year.",
+   "text_fr": "La Réserve fédérale relève son taux à 4,00–4,25 %, sa deuxième hausse de l'année.",
+   "src": [
+    "Economy Facts",
+    "https://economyfacts.us/releases/fomc/2026-12"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "tag": "pq",
+   "text": "The White House, NSA and CISA report AI-assisted findings affecting some cryptography in use. Bitcoin falls to about $41,000 within days.",
+   "text_fr": "La Maison-Blanche, la NSA et la CISA signalent des découvertes assistées par IA touchant certains systèmes cryptographiques en usage. Le bitcoin tombe à environ 41 000 $ en quelques jours.",
+   "src": [
+    "Bitcoin Magazine",
+    "https://bitcoinmagazine.com/news/white-house-nsa-ai-cryptography-not-threat"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "tag": "eth",
+   "text": "BlackRock publishes the counter-argument: more use of a blockchain does not automatically raise the value of its token.",
+   "text_fr": "BlackRock publie l'argument contraire : l'usage accru d'une blockchain n'augmente pas automatiquement la valeur de son jeton.",
+   "src": [
+    "Benzinga",
+    "https://www.benzinga.com/crypto/cryptocurrency/26/12/64134014/blackrock-ethereum-tokenization"
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "tag": "bank",
+   "text": "DTCC, which settles most US securities, opens its tokenisation service with 20 participants.",
+   "text_fr": "DTCC, qui règle l'essentiel des titres américains, ouvre son service de tokenisation avec 20 participants.",
+   "src": [
+    "ValueWalk",
+    "https://www.valuewalk.com/dtcc-tokenization-service-live-20-banks/"
+   ]
+  },
+  {
+   "date": "2026-10-19",
+   "tag": "bank",
+   "text": "JPMorgan brings its deposit token to Ethereum for institutional clients.",
+   "text_fr": "JPMorgan apporte son jeton de dépôt sur Ethereum pour ses clients institutionnels.",
+   "src": [
+    "Bloomberg",
+    "https://www.bloomberg.com/news/articles/2026-10-19/jpmorgan-brings-deposit-token-jpm-coin-to-ethereum-for-institutional-clients"
+   ]
+  }
+ ],
+ "calendar": [
+  {
+   "date": "2026-12-25",
+   "tag": "btc",
+   "text": "About $12.4B of bitcoin options expire across four exchanges. A source of short-term swings, not of direction.",
+   "text_fr": "Environ 12,4 Md$ d'options sur bitcoin expirent sur quatre plateformes. Une source d'à-coups, pas de tendance.",
+   "src": [
+    "Bitcoinist",
+    "https://bitcoinist.com/bitcoin-options-expiry-christmas"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "tag": "pq",
+   "text": "Target date to freeze the Hegotá specification.",
+   "text_fr": "Date visée pour geler les spécifications de Hegotá.",
+   "src": [
+    "pq.ethereum.org",
+    "https://pq.ethereum.org/briefs/acde251/"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "tag": "law",
+   "text": "The US rules for state-supervised stablecoin issuers take effect.",
+   "text_fr": "Entrée en vigueur des règles américaines pour les émetteurs de stablecoins supervisés par les États.",
+   "src": [
+    "Cointelegraph",
+    "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "tag": "eth",
+   "text": "Glamsterdam, the Ethereum upgrade that has to ship before Hegotá.",
+   "text_fr": "Glamsterdam, la mise à jour d'Ethereum qui doit sortir avant Hegotá.",
+   "src": [
+    "Ethereum Institutional",
+    "https://www.ethereuminstitutional.org/insights/glamsterdam-keeps-january-target"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "tag": "macro",
+   "text": "Federal Reserve rate decision.",
+   "text_fr": "Décision de taux de la Réserve fédérale.",
+   "src": [
+    "Federal Reserve",
+    "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "tag": "btc",
+   "text": "Target for the first draft proposals to protect bitcoin.",
+   "text_fr": "Date visée pour les premiers brouillons de protection du bitcoin.",
+   "src": [
+    "KuCoin",
+    "https://www.kucoin.com/blog/bitcoin-shrincs-bip-363-post-quantum-signatures"
+   ]
+  },
+  {
+   "date": "2027-03-31",
+   "tag": "pq",
+   "text": "End of the first quarter: the ambitious target for Hegotá, and Solana's date for recovery keys.",
+   "text_fr": "Fin du premier trimestre : l'objectif ambitieux pour Hegotá, et la date de Solana pour ses clés de secours.",
+   "src": [
+    "crypto.news",
+    "https://crypto.news/solana-tron-post-quantum-security-upgrade-2027/"
+   ]
+  },
+  {
+   "date": "2027-06-30",
+   "tag": "bank",
+   "text": "Ethereum's public target for Hegotá runs out. German banks owe BaFin their migration plan.",
+   "text_fr": "Terme de l'objectif public d'Ethereum pour Hegotá. Les banques allemandes doivent leur plan de migration à la BaFin.",
+   "src": [
+    "Global Fin Reg Blog",
+    "https://www.globalfinregblog.com/2026/12/german-bafin-publishes-supervisory-notice-on-post-quantum-cryptography/"
+   ]
+  },
+  {
+   "date": "2027-09-15",
+   "tag": "btc",
+   "text": "Holders of $1.01B of Strategy bonds can ask for cash.",
+   "text_fr": "Les porteurs de 1,01 Md$ d'obligations Strategy peuvent demander leur remboursement.",
+   "src": [
+    "SEC, 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000060/mstr-20260930.htm"
+   ]
+  }
+ ]
+}

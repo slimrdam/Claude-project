@@ -70,7 +70,7 @@ a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.page{padding:26px 0 80px}
+.page{padding:26px 20px 80px}
 
 /* ---------------------------------------------------------------- type */
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.12}
@@ -101,14 +101,14 @@ b,strong{font-weight:600;color:var(--ink)}
   border-bottom:1px solid var(--rule);
 }
 /* The page is capped at 1080px, but the bar is chrome rather than content and
-   the eight tabs need more room than that leaves. It spans the viewport, up to
+   the nine tabs need more room than that leaves. It spans the viewport, up to
    a limit wide enough for the longest label set. */
 .topbar-in{display:flex;align-items:center;gap:14px;min-height:60px;
   max-width:1560px;margin:0 auto}
-/* Below this the eight tabs no longer fit beside the name, so the bar takes two
+/* Below this the nine tabs no longer fit beside the name, so the bar takes two
    rows and gives the strip the whole width rather than scrolling the first tab
    out of sight. */
-@media (max-width:1199px){
+@media (max-width:1299px){
   .topbar-in{flex-wrap:wrap;gap:9px;min-height:0;padding-block:9px}
   .topbar-in .navlinks{order:3;flex-basis:100%;margin-left:0}
   .topbar-in .langsw{margin-left:auto}
@@ -123,7 +123,7 @@ b,strong{font-weight:600;color:var(--ink)}
    word where the app's title should be. The bar wraps to two rows instead: the
    name and the language switch on top, the tab strip across the width below. The
    short name is now a real title too, kept only for the narrowest screens. */
-@media (max-width:1300px){ .brand .full{display:none} .brand .short{display:inline} }
+@media (max-width:1399px){ .brand .full{display:none} .brand .short{display:inline} }
 
 /* Numbered step chips. Each carries its own surface and a badge, so they read as
    controls even on the home page where the reader has not clicked anything yet. */
@@ -137,7 +137,7 @@ b,strong{font-weight:600;color:var(--ink)}
   border:1px solid transparent;transition:.15s;
 }
 /* A plain number rather than a filled badge: the box cost about 90px across
-   eight tabs, which is most of what made the first one scroll out of sight. */
+   the tabs, which is most of what made the first one scroll out of sight. */
 .navlinks a .n{
   color:var(--ink-3);
   font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.02em;
@@ -162,7 +162,7 @@ b,strong{font-weight:600;color:var(--ink)}
 .langsw button[aria-pressed="true"]{background:var(--accent);color:#0a0e17}
 
 @media (max-width:900px){
-  .topbar-in{flex-wrap:wrap;padding:10px 0;gap:10px}
+  .topbar-in{flex-wrap:wrap;padding:10px 16px;gap:10px}
   .navlinks{order:3;width:100%;margin-left:0;
     /* fade the right edge so it is obvious the strip scrolls */
     -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
@@ -307,7 +307,7 @@ footer.app a{color:var(--ink-2)}
 @media (max-width:420px){ .linked{grid-template-columns:1fr} }
 
 /* Ranked bars. Used for the ETH/BTC ratio levels on part one and the
-   institutional holders on part six. */
+   institutional holders on part seven. */
 .bars{display:flex;flex-direction:column;gap:9px}
 .br{display:grid;grid-template-columns:minmax(120px,1.1fr) 1fr 86px;gap:14px;align-items:center;font-size:13px}
 .br .n{color:var(--ink-2)}

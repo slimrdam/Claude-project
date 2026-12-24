@@ -1,6 +1,6 @@
 /* =============================================================================
    Part five: what a treasury company is, and what decides whether it is worth
-   more or less than the coins it holds. No company appears here; part six
+   more or less than the coins it holds. No company appears here; part seven
    takes one apart with live figures.
    ============================================================================= */
 Shell.mount("sbet");
@@ -23,7 +23,7 @@ function card(t1, d1, col) {
 
 /* Part five names no company, so the arithmetic is shown on round numbers: a
    reader who has just met the words "backing per share" and "mNAV" gets to see
-   them worked once before part six puts live figures behind them. */
+   them worked once before part seven puts live figures behind them. */
 const EX = { shares: 1e6, held: 1000, price: 3000 };
 
 function drawWorked() {
@@ -70,7 +70,8 @@ function drawWho() {
         `${t(r.debt ? "sb.who.debt" : "sb.who.nodebt")}</span></div>`;
   }).join("");
   $("whosrc").textContent = rows.length
-    ? t("common.editorial") + " · " + t("sb.who.approx") +
+    ? (tw.live ? t("sb.who.feed") + " · " + t("common.editorial")
+                 : t("common.editorial") + " · " + t("sb.who.approx")) +
       (tw.as_of ? " · " + t("common.asof") + " " + S.date(tw.as_of) : "")
     : "";
 }

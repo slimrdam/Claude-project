@@ -21,7 +21,7 @@ const card = (h,b,col) =>
   `<div style="font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:7px">${h}</div>` +
   `<p class="note" style="margin:0">${b}</p></div>`;
 
-/* The whole of part seven turns on one number: how much bitcoin the company holds
+/* The whole of part eight turns on one number: how much bitcoin the company holds
    against what it owes. Everything below is derived from those two. */
 function figures() {
   const g = (D.notes && D.notes.strategy) || {};
@@ -41,14 +41,16 @@ function drawFigs() {
   $("figs").innerHTML =
     cell(t("st.f.btc"), S.num(f.coins / 1000, 0) + "k BTC",
          t("st.f.btc.x", {v: S.big(f.grossBn, "USD")}), C.btc) +
-    cell(t("st.f.owed"), S.big(f.seniorBn, "USD"), t("st.f.owed.x"), C.down) +
+    cell(t("st.f.owed"), S.big(f.seniorBn, "USD"), f.g.live ? t("st.f.owed.split",
+      {d: S.big(f.g.debt_usd_bn, "USD"), p: S.big(f.g.pref_usd_bn, "USD")}) : t("st.f.owed.x"), C.down) +
     cell(t("st.f.net"), S.big(f.netBn, "USD"), t("st.f.net.x"), C.up) +
     cell(t("st.f.cover"), f.cover == null ? "—" : S.num(f.cover, 1) + "×",
          t("st.f.cover.x"), f.cover >= 2 ? C.up : C.down);
   $("covernote").innerHTML = t("st.f.note", {
     cover: S.num(f.cover, 1), price: S.usd(f.breakeven, 0),
     fall: S.pct(1 - f.breakeven / f.btcNow, 0)});
-  $("figsrc").textContent = t("common.editorial") + " · " + t("st.f.src") +
+  $("figsrc").textContent = (f.g.live ? t("common.live") + " · " + t("st.f.src.live")
+                                       : t("common.editorial") + " · " + t("st.f.src")) +
     (f.g.as_of ? " · " + t("common.asof") + " " + S.date(f.g.as_of) : "");
 }
 
@@ -175,7 +177,10 @@ function drawStress() {
 }
 
 function drawMitig() {
+  const g = figures().g;
   $("mitig").innerHTML =
+    (g.live ? card(t("st.m.cash.t"), t("st.m.cash.d",
+      {usd: S.big(g.usd_bn, "USD"), n: S.num(g.cover_months, 0)}), C.up) : "") +
     card(t("st.m.perp.t"), t("st.m.perp.d"), C.up) +
     card(t("st.m.slow.t"), t("st.m.slow.d"), C.up) +
     card(t("st.m.issue.t"), t("st.m.issue.d"), C.btc);
