@@ -11,7 +11,7 @@ in `stale`, so the page can say so. The exit code is always 0.
     python tracker.py              # fetch and write
     python tracker.py --dry-run    # fetch and print
 """
-import concurrent.futures as cf, csv, datetime as dt, io, json, pathlib, re, sys, time
+import concurrent.futures as cf, csv, datetime as dt, functools, io, json, pathlib, re, sys, threading, time
 import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -57,6 +57,13 @@ def caps():
     return out
 
 
+# Ethereum's layer twos under the names DefiLlama gives them. A chain missing from
+# this list is counted with the rivals, so the layer-two share is a floor.
+LAYER2 = {"Base", "Arbitrum", "Robinhood Chain", "OP Mainnet", "Ink", "Unichain", "Mantle", "Starknet",
+          "Linea", "ZKsync Era", "Scroll", "Soneium", "World Chain", "X Layer", "MegaETH", "Celo", "Ronin",
+          "Taiko", "Mode", "Abstract", "Lisk", "Arbitrum Nova", "Metis", "Manta", "Katana"}
+
+
 def _ranked(tot):
     total = sum(tot.values())
     if not total or "Ethereum" not in tot:
@@ -64,6 +71,7 @@ def _ranked(tot):
     top = sorted(tot.items(), key=lambda x: -x[1])[:4]
     return {"total": round(total / 1e9, 2), "eth": round(tot["Ethereum"] / 1e9, 2),
             "share": round(tot["Ethereum"] / total, 4),
+            "l2": round(sum(v for n, v in tot.items() if n in LAYER2) / total, 4),
             "top": [[n, round(v / 1e9, 2)] for n, v in top]}
 
 
@@ -107,9 +115,23 @@ def fees():
             "y1": round(sum(chart[-365:]))}
 
 
+_gtp_lock = threading.Lock()
+
+
+@functools.lru_cache(1)
+def _gtp_load():
+    return get("https://api.growthepie.xyz/v1/fundamentals.json").json()
+
+
+def _gtp():
+    """One download, shared by the two blocks that read it."""
+    with _gtp_lock:
+        return _gtp_load()
+
+
 def activity():
     """Daily active addresses and transactions, Ethereum plus its layer twos."""
-    j = get("https://api.growthepie.xyz/v1/fundamentals.json").json()
+    j = _gtp()
     out = {}
     for key in ("daa", "txcount"):
         by, eth = {}, {}
@@ -127,6 +149,94 @@ def activity():
         out[key + "_l1"] = round(mean(days[-7:], eth))
         out["as_of"], out["then"] = days[-1], days[3]
     return out
+
+
+def l2():
+    """What users pay on Ethereum and on its layer twos, and what the second pays the first.
+
+    Polygon PoS is in the source but runs its own validators, so it is left out."""
+    by = {}
+    for x in _gtp():
+        if x["origin_key"] != "polygon_pos" and x["metric_key"] in ("fees_paid_usd", "rent_paid_usd", "txcount"):
+            by.setdefault(x["metric_key"], {}).setdefault(x["origin_key"], {})[x["date"]] = x["value"] or 0
+    days = sorted(by["fees_paid_usd"]["ethereum"])
+    if len(days) < 60:
+        raise RuntimeError(f"growthepie fees: {len(days)} days")
+    now, then = days[-30:], days[-60:-30]
+    tot = lambda m, o, w: sum(by[m].get(o, {}).get(d, 0) for d in w)
+    chains = [o for o in by["fees_paid_usd"] if o != "ethereum"]
+    fees = {o: tot("fees_paid_usd", o, now) for o in chains}
+    rent = {o: tot("rent_paid_usd", o, now) for o in by.get("rent_paid_usd", {}) if o != "ethereum"}
+    txs = {o: tot("txcount", o, now) / 30 for o in by["txcount"]}
+    if not sum(fees.values()) or not sum(rent.values()):
+        raise RuntimeError("layer-two fees or rent are empty")
+    top = lambda d: [[k, round(v)] for k, v in sorted(d.items(), key=lambda x: -x[1])[:4]]
+    return {"l1_fees": round(tot("fees_paid_usd", "ethereum", now)),
+            "l1_prev": round(tot("fees_paid_usd", "ethereum", then)),
+            "fees": round(sum(fees.values())), "rent": round(sum(rent.values())),
+            "tx": round(sum(v for k, v in txs.items() if k != "ethereum")), "tx_l1": round(txs["ethereum"]),
+            "top_fees": top(fees), "top_rent": top(rent), "as_of": days[-1]}
+
+
+def burn():
+    """Ether issued and destroyed over seven days, and the block size that links the two."""
+    b = get("https://ultrasound.money/api/v2/fees/burn-sums").json()["d7"]["sum"]["eth"]
+    i = get("https://ultrasound.money/api/v2/fees/issuance-estimate").json()["issuance_per_slot_gwei"]
+    r = requests.post("https://ethereum-rpc.publicnode.com", headers=UA, timeout=25, json={
+        "jsonrpc": "2.0", "id": 1, "method": "eth_getBlockByNumber", "params": ["latest", False]}).json()
+    out = {"issued7": round(i * 7200 * 7 / 1e9), "burned7": round(b, 1), "gas_limit": int(r["result"]["gasLimit"], 16)}
+    if not 5e3 < out["issued7"] < 1e5 or not 2e7 < out["gas_limit"] < 2e9:
+        raise RuntimeError(f"implausible: {out}")
+    return out
+
+
+# id on DefiLlama where the token has one; None is looked up by symbol, so a token
+# still to be listed starts showing the day it appears.
+TOKENS = {"USDT": "1", "USDC": "2", "PYUSD": "120", "RLUSD": "250", "OUSD": "443", "EURC": "50", "EURCV": "254",
+          "EURAU": "319", "JPYSC": "427", "DDSC": "458", "MUSD": "504",
+          "EURQI": None, "JPMD": None, "SOFIUSD": None}
+PEG = {"peggedUSD": "USD", "peggedEUR": "EUR", "peggedJPY": "JPY", "peggedAED": "AED", "peggedREAL": "BRL"}
+
+
+def tokens():
+    """Amount in circulation of the coins the banking and payments rows are about."""
+    j = get("https://stablecoins.llama.fi/stablecoins?includePrices=false").json()["peggedAssets"]
+    ids, syms = {c["id"]: c for c in j}, {}
+    for c in j:
+        syms.setdefault(c["symbol"].upper(), c)
+    out = {}
+    for sym, i in TOKENS.items():
+        c = ids.get(i) if i else syms.get(sym)
+        if not c or c["pegType"] not in PEG:
+            continue
+        peg = c["pegType"]
+        eth = ((c.get("chainCirculating") or {}).get("Ethereum") or {}).get("current") or {}
+        out[sym] = {"ccy": PEG[peg], "total": round((c.get("circulating") or {}).get(peg) or 0),
+                    "eth": round(eth.get(peg) or 0)}
+    if "USDT" not in out or "USDC" not in out:
+        raise RuntimeError(f"only found {list(out)}")
+    return out
+
+
+APPS = ("aave", "lido", "morpho", "spark", "ethena", "maker", "uniswap")
+
+
+def apps():
+    """Money deposited per application, and Polymarket's traded volume."""
+    out = {}
+    for p in get("https://api.llama.fi/protocols").json():
+        k = (p.get("parentProtocol") or "").replace("parent#", "")
+        if k in APPS:
+            out[k] = out.get(k, 0) + (p.get("tvl") or 0)
+        if p.get("slug") == "eigencloud":
+            out["eigencloud"] = p.get("tvl") or 0
+    for name in ("polymarket", "uniswap"):
+        c = get(f"https://api.llama.fi/summary/dexs/{name}").json()["totalDataChart"]
+        out[name + "_vol30"] = sum(v for _, v in c[-30:])
+    missing = [k for k in APPS + ("eigencloud",) if not out.get(k)]
+    if missing:
+        raise RuntimeError(f"no figure for {missing}")
+    return {k: round(v / 1e9, 2) for k, v in out.items()}
 
 
 def agents():
@@ -269,10 +379,36 @@ def specs():
 
 
 BLOCKS = {"caps": caps, "stables": stables, "tvl": tvl, "staking": staking, "basefee": basefee,
-          "fees": fees, "activity": activity, "agents": agents,
+          "fees": fees, "activity": activity, "agents": agents, "l2": l2, "burn": burn,
+          "tokens": tokens, "apps": apps,
           "etf_btc": lambda: etf("btc"), "etf_eth": lambda: etf("eth"),
           "strategy": strategy, "treasuries": treasuries, "fed": fed, "yields": yields,
           "realized": realized, "hicp": hicp, "specs": specs}
+
+
+REVIEW_DAYS = 45          # an editorial entry older than this is due for a second look
+
+
+def review(today):
+    """What no feed can refresh: entries whose date has passed, or that have aged out.
+
+    Only lists them. Deciding what happened is for a reader, so the page shows
+    "outcome to confirm" rather than guessing that a launch took place."""
+    late, old = [], []
+    now = dt.date.fromisoformat(today)
+    U = json.loads((ROOT / "usage.json").read_text())
+    A = json.loads((ROOT / "adoption.json").read_text())
+    for p in U["programmes"]:
+        late += [f"{p['id']}: {n['text']}" for n in p.get("next", []) if n["to"] < today]
+    late += [f"calendar: {e['text']}" for e in A["calendar"] if e["date"] < today and not e.get("closed")]
+    dated = [(f"programme {p['id']}", p["as_of"]) for p in U["programmes"]]
+    dated += [(f"use {u['id']}", u["as_of"]) for u in U["uses"]]
+    dated += [(f"figure {k}", v["as_of"]) for k, v in U["figures"].items()]
+    dated += [("actors", U["actors_as_of"]), ("narratives", A["as_of"])]
+    dated += [(f"signal {k}", v["as_of"]) for k, v in A["signals"].items()]
+    dated += [(f"engine {k}", v["as_of"]) for k, v in A["engines"].items()]
+    old = [n for n, d in dated if (now - dt.date.fromisoformat(d)).days > REVIEW_DAYS]
+    return {"late": late, "old": old, "days": REVIEW_DAYS, "checked": len(dated)}
 
 
 def main():
@@ -294,6 +430,14 @@ def main():
                 out["stale"].append(k)
                 if prev.get(k):
                     out[k] = prev[k]
+    try:
+        out["review"] = review(today)
+        n = len(out["review"]["late"]) + len(out["review"]["old"])
+        if n:                                            # shows on the run's summary page
+            print(f"::warning title=Adoption page::{n} entries to review: "
+                  + "; ".join(out["review"]["late"] + out["review"]["old"])[:900])
+    except Exception as e:
+        print(f"warn: review: {type(e).__name__} {str(e)[:200]}", file=sys.stderr)
     text = json.dumps(out, separators=(",", ":"))
     for k in BLOCKS:
         print(f"{'STALE' if k in out['stale'] else 'ok':<6}{k:<11}{json.dumps(out.get(k))[:420]}")

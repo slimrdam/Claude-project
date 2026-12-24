@@ -1,0 +1,1188 @@
+{
+ "_comment": "Editorial half of the 'uses and banks' views of adoption.html, from a research paper dated 24 December 2026 and the sources each entry names. Not auto-refreshed, but nothing here can go stale silently: every entry has an as_of, every deadline a `next[].to` date, and tracker.py lists what has passed or aged out in tracker.json > review. When a deadline is met, set state to live, add launch (YYYY-MM-DD) and drop it from next; when it slips, change `to`. rail: public | l2 | private | open (undisclosed). holds: the service buys or stakes ether. token: key in tracker.json > tokens, shown live once it exists. Amounts of ether are in millions.",
+ "as_of": "2026-12-24",
+ "uses": [
+  {
+   "id": "stables",
+   "name": "Stablecoins and payments",
+   "name_fr": "Stablecoins et paiements",
+   "reach": "fees",
+   "scale": "$482B of real-economy payments from January to September 2026, up 45%.",
+   "scale_fr": "482 Md$ de paiements de l'économie réelle de janvier à septembre 2026, en hausse de 45 %.",
+   "brake": "Paying in dollars does not require holding ether, and a transfer costs a few cents.",
+   "brake_fr": "Payer en dollars n'oblige pas à détenir de l'ether, et un transfert coûte quelques centimes.",
+   "src": [
+    "Lumx",
+    "https://lumx.io/blog/stablecoin-payment-statistics-2026"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "hold",
+   "name": "Funds, custody and treasuries",
+   "name_fr": "Fonds, conservation et trésoreries",
+   "reach": "lock",
+   "scale": "The one use that consists of buying ether.",
+   "scale_fr": "Le seul usage qui consiste à acheter de l'ether.",
+   "brake": "It reverses with the market: funds sell when clients leave, and companies stop buying when their shares fall below their assets.",
+   "brake_fr": "Il s'inverse avec le marché : les fonds vendent quand les clients partent, et les sociétés cessent d'acheter quand leur action passe sous la valeur de leurs actifs.",
+   "src": [
+    "CoinGecko",
+    "https://www.coingecko.com/en/treasuries/ethereum/companies"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "rwa",
+   "name": "Tokenised securities",
+   "name_fr": "Titres tokenisés",
+   "reach": "fees",
+   "scale": "$41.6B freely transferable at 30 November 2026, all chains.",
+   "scale_fr": "41,6 Md$ librement transférables au 30 novembre 2026, toutes chaînes.",
+   "brake": "93.7% sits idle: only 6.3% serves as collateral, so it generates few transactions.",
+   "brake_fr": "93,7 % reste inactif : seuls 6,3 % servent de garantie, d'où peu de transactions.",
+   "src": [
+    "RedStone",
+    "https://www.redstone.finance/research/onchain-finance-report-and-outlook/"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "deposits",
+   "name": "Bank deposits issued as tokens",
+   "name_fr": "Dépôts bancaires émis en jetons",
+   "reach": "none",
+   "scale": "J.P. Morgan reports $7B a day. Swift, The Clearing House and Hong Kong are building their own.",
+   "scale_fr": "J.P. Morgan annonce 7 Md$ par jour. Swift, The Clearing House et Hong Kong construisent les leurs.",
+   "brake": "Most run on private ledgers, which use Ethereum's software and pay it nothing.",
+   "brake_fr": "La plupart tournent sur des registres privés, qui utilisent les logiciels d'Ethereum sans rien lui verser.",
+   "src": [
+    "J.P. Morgan",
+    "https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "defi",
+   "name": "Lending and exchange without intermediaries",
+   "name_fr": "Prêt et échange sans intermédiaire",
+   "reach": "fees",
+   "scale": "The largest payer of fees on Ethereum, and a use of ether as collateral.",
+   "scale_fr": "Premier payeur de frais sur Ethereum, et un usage de l'ether comme garantie.",
+   "brake": "Deposits are counted in dollars and fall with prices. The largest venue for leveraged trading, Hyperliquid, runs on its own chain.",
+   "brake_fr": "Les dépôts se comptent en dollars et baissent avec les cours. La première place de trading à effet de levier, Hyperliquid, a sa propre chaîne.",
+   "src": [
+    "DefiLlama",
+    "https://defillama.com/chains"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "l2",
+   "name": "Company networks on layer twos",
+   "name_fr": "Réseaux d'entreprise en couche 2",
+   "reach": "little",
+   "scale": "Coinbase, Robinhood, Kraken and Sony run their own networks settled on Ethereum.",
+   "scale_fr": "Coinbase, Robinhood, Kraken et Sony exploitent leur propre réseau, réglé sur Ethereum.",
+   "brake": "The operator keeps nearly all the fees.",
+   "brake_fr": "L'exploitant garde la quasi-totalité des frais.",
+   "src": [
+    "Castle Labs",
+    "https://castlelabs.io/research/l2-economics"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "agents",
+   "name": "Payments by AI agents",
+   "name_fr": "Paiements par agents IA",
+   "reach": "little",
+   "scale": "Standards are in place, and Google, Visa and Coinbase are building on them.",
+   "scale_fr": "Les normes existent, et Google, Visa et Coinbase s'appuient dessus.",
+   "brake": "The dollars are tiny, and on Ethereum itself a study found that only 3% of registered agents had a working address.",
+   "brake_fr": "Les montants sont minuscules, et sur Ethereum même une étude n'a trouvé que 3 % d'agents enregistrés avec une adresse active.",
+   "src": [
+    "Push",
+    "https://push.org/blog/exploring-cryptos-top-agentic-ecosystems-in-2026-ethereum/"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "predict",
+   "name": "Prediction markets",
+   "name_fr": "Marchés de prédiction",
+   "reach": "none",
+   "scale": "Polymarket reports $38.2B traded in 2026.",
+   "scale_fr": "Polymarket annonce 38,2 Md$ échangés en 2026.",
+   "brake": "It settles on Polygon, so its success pays another network. About 70% of accounts lost money.",
+   "brake_fr": "Le règlement se fait sur Polygon : son succès rémunère un autre réseau. Environ 70 % des comptes ont perdu de l'argent.",
+   "src": [
+    "Bloomingbit",
+    "https://en.bloomingbit.io/feed/news/127193"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "identity",
+   "name": "Identity and public registers",
+   "name_fr": "Identité et registres publics",
+   "reach": "little",
+   "scale": "Bhutan's national identity, US economic statistics, 18M people verified by World.",
+   "scale_fr": "Identité nationale du Bhoutan, statistiques économiques américaines, 18 M de personnes vérifiées par World.",
+   "brake": "It adds credibility and almost no fees.",
+   "brake_fr": "Il apporte de la crédibilité et presque aucun frais.",
+   "src": [
+    "Ethereum Foundation",
+    "https://blog.ethereum.org/2026/11/03/digital-pub-infra"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "gaming",
+   "name": "Games and social networks",
+   "name_fr": "Jeux et réseaux sociaux",
+   "reach": "none",
+   "scale": "Ronin, 1.2M daily users, became an Ethereum layer two in May 2026.",
+   "scale_fr": "Ronin, 1,2 M d'utilisateurs par jour, est devenu une couche 2 d'Ethereum en mai 2026.",
+   "brake": "These networks charge in their own token and store their data elsewhere.",
+   "brake_fr": "Ces réseaux facturent dans leur propre jeton et stockent leurs données ailleurs.",
+   "src": [
+    "Castle Labs",
+    "https://castlelabs.io/research/ronins-return-to-ethereum"
+   ],
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "restaking",
+   "name": "Restaking and shared computing",
+   "name_fr": "Restaking et calcul partagé",
+   "reach": "little",
+   "scale": "The leader, EigenCloud, held $22B in August 2025.",
+   "scale_fr": "Le premier acteur, EigenCloud, détenait 22 Md$ en août 2025.",
+   "brake": "Clients never came: under $100,000 of fees a week for the whole sector in September 2026.",
+   "brake_fr": "Les clients ne sont pas venus : moins de 100 000 $ de frais par semaine pour tout le secteur en septembre 2026.",
+   "src": [
+    "Tangem",
+    "https://tangem.com/en/learning-hub/post/liquid-restaking-lrt/"
+   ],
+   "as_of": "2026-12-24"
+  }
+ ],
+ "programmes": [
+  {
+   "id": "swift",
+   "area": "world",
+   "name": "Swift and 17 banks",
+   "what": "Shared ledger for bank deposits issued as tokens, open day and night. Final cash still moves over the existing rails.",
+   "what_fr": "Registre partagé pour des dépôts bancaires émis en jetons, ouvert jour et nuit. L'argent final passe encore par les circuits existants.",
+   "who": "BNY, Citi, HSBC, UBS, BNP Paribas, DBS, MUFG, Wells Fargo, ANZ, Standard Chartered",
+   "chain": "Private ledger built with Ethereum software",
+   "chain_fr": "Registre privé bâti avec les logiciels d'Ethereum",
+   "rail": "private",
+   "state": "pilot",
+   "as_of": "2026-12-24",
+   "src": [
+    "Eco",
+    "https://eco.com/support/en/articles/15900833-the-17-banks-piloting-swift-s-blockchain-ledger"
+   ],
+   "name_fr": "Swift et 17 banques",
+   "launch": "2026-07-09"
+  },
+  {
+   "id": "faro",
+   "area": "world",
+   "name": "Project Faro, 21 institutions",
+   "what": "Joint dollar stablecoin, with a euro version to follow. The reported $270M is the issuer's operating budget, not the size of the coin.",
+   "what_fr": "Stablecoin dollar commun, suivi d'une version en euros. Les 270 M$ rapportés sont le budget de l'émetteur, pas la taille du jeton.",
+   "who": "Goldman Sachs, Citi, Santander, Deutsche Bank, UBS, Wells Fargo, MUFG, Fidelity",
+   "chain": "Not disclosed",
+   "chain_fr": "Non communiquée",
+   "rail": "open",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "Blockhead",
+    "https://www.blockhead.co/2026/11/11/goldman-sachs-deutsche-among-banks-putting-270-million-behind-project-faro/"
+   ],
+   "name_fr": "Project Faro, 21 établissements",
+   "next": [
+    {
+     "to": "2027-06-30",
+     "label": "H1 2027",
+     "label_fr": "S1 2027",
+     "text": "Project Faro: target for the first dollar token.",
+     "text_fr": "Project Faro : lancement visé du premier jeton dollar."
+    }
+   ]
+  },
+  {
+   "id": "gl1",
+   "area": "world",
+   "name": "GL1 Organisation",
+   "what": "Common rules so that tokenised securities can move between banks and countries.",
+   "what_fr": "Règles communes pour que les titres tokenisés circulent entre banques et entre pays.",
+   "who": "HSBC, J.P. Morgan, MUFG, Société Générale-FORGE, Standard Chartered",
+   "chain": "Any chain",
+   "chain_fr": "Toutes chaînes",
+   "rail": "open",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "The Asian Banker",
+    "https://www.theasianbanker.com/press-releases/global-financial-institutions-establish-organisation-to-advance-infrastructure-for-tokenised-financial-markets"
+   ],
+   "launch": "2026-11-04"
+  },
+  {
+   "id": "jpm",
+   "area": "america",
+   "name": "J.P. Morgan, Kinexys",
+   "what": "Dollar deposit token for institutional clients, and tokenised money-market funds. The platform reports $7B a day, mostly on its private ledger.",
+   "what_fr": "Jeton de dépôt en dollars pour clients institutionnels, et fonds monétaires tokenisés. La plateforme annonce 7 Md$ par jour, surtout sur son registre privé.",
+   "who": "J.P. Morgan, J.P. Morgan Asset Management",
+   "chain": "Ethereum and Base, for approved clients",
+   "chain_fr": "Ethereum et Base, pour clients agréés",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "J.P. Morgan",
+    "https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum"
+   ],
+   "launch": "2026-10-19",
+   "token": "JPMD",
+   "note": "Three days after launch, the analytics firm Sentora saw no token issued on Ethereum.",
+   "note_fr": "Trois jours après le lancement, la société d'analyse Sentora n'observait aucun jeton émis sur Ethereum."
+  },
+  {
+   "id": "dtcc",
+   "area": "america",
+   "name": "DTCC and 20 participants",
+   "what": "Digital twins of US securities held at the central depository: 34 at launch, about $30T eligible.",
+   "what_fr": "Jumeaux numériques de titres américains conservés au dépositaire central : 34 au lancement, environ 30 000 Md$ éligibles.",
+   "who": "J.P. Morgan, Bank of America, Citi, Fidelity, Morgan Stanley, State Street, Citadel Securities",
+   "chain": "Canton and a private ledger",
+   "chain_fr": "Canton et un registre privé",
+   "rail": "private",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "DTCC",
+    "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live"
+   ],
+   "name_fr": "DTCC et 20 participants",
+   "launch": "2026-10-28",
+   "next": [
+    {
+     "to": "2027-12-31",
+     "label": "2027",
+     "label_fr": "2027",
+     "text": "DTCC: extension to Solana and further networks.",
+     "text_fr": "DTCC : extension à Solana et à d'autres réseaux."
+    }
+   ]
+  },
+  {
+   "id": "cari",
+   "area": "america",
+   "name": "Cari Network",
+   "what": "Insured deposits issued as tokens by five US regional banks, with balances kept confidential.",
+   "what_fr": "Dépôts assurés émis en jetons par cinq banques régionales américaines, avec des soldes confidentiels.",
+   "who": "Huntington, KeyCorp, M&T Bank, First Horizon, Old National",
+   "chain": "ZKsync Prividium, a private layer two",
+   "chain_fr": "ZKsync Prividium, une couche 2 privée",
+   "rail": "l2",
+   "state": "pilot",
+   "as_of": "2026-12-24",
+   "src": [
+    "FinanceFeeds",
+    "https://financefeeds.com/cari-selects-zksyncs-prividium/"
+   ],
+   "since": "H2 2026",
+   "since_fr": "S2 2026",
+   "next": [
+    {
+     "to": "2027-12-31",
+     "label": "2027",
+     "label_fr": "2027",
+     "text": "Cari Network: commercial extension.",
+     "text_fr": "Cari Network : extension commerciale."
+    }
+   ]
+  },
+  {
+   "id": "tch",
+   "area": "america",
+   "name": "The Clearing House",
+   "what": "Shared network for deposits issued as tokens, beside the systems that already clear $2T a day.",
+   "what_fr": "Réseau partagé de dépôts émis en jetons, à côté des systèmes qui compensent déjà 2 000 Md$ par jour.",
+   "who": "JPMorgan Chase, Bank of America, Citi, Wells Fargo and others",
+   "chain": "Permissioned, supplier not named",
+   "chain_fr": "À accès réservé, fournisseur non nommé",
+   "rail": "private",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "Tracee Group",
+    "https://traceegroup.com/briefings/clearing-house-tokenized-deposit-network"
+   ],
+   "next": [
+    {
+     "to": "2027-06-30",
+     "label": "H1 2027",
+     "label_fr": "S1 2027",
+     "text": "The Clearing House: launch of the shared US deposit network.",
+     "text_fr": "The Clearing House : lancement du réseau commun de dépôts américains."
+    }
+   ]
+  },
+  {
+   "id": "wealth",
+   "area": "america",
+   "name": "Schwab, Morgan Stanley, BNY, SoFi",
+   "what": "Purchase, custody and staking of ether for brokerage and institutional clients.",
+   "what_fr": "Achat, conservation et staking d'ether pour les clients particuliers et institutionnels.",
+   "who": "Charles Schwab, E*TRADE, BNY with Figment, SoFi, Purpose, CI Global",
+   "chain": "Ethereum",
+   "chain_fr": "Ethereum",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Ethereum Institutional",
+    "https://ethereuminstitutional.org/deployments"
+   ],
+   "since": "May to October 2026",
+   "since_fr": "Mai à octobre 2026",
+   "token": "SOFIUSD",
+   "holds": true
+  },
+  {
+   "id": "latam",
+   "area": "america",
+   "name": "B3 and Brazilian banks",
+   "what": "Open BRL, a stablecoin in reais. Itaú and Nubank already sell ether, and Mercado Libre issues a dollar token on Ethereum.",
+   "what_fr": "Open BRL, un stablecoin en reais. Itaú et Nubank vendent déjà de l'ether, et Mercado Libre émet un jeton dollar sur Ethereum.",
+   "who": "B3, Itaú, Santander, BTG Pactual, Nubank, Mercado Libre",
+   "chain": "Ethereum for what is live, not disclosed for Open BRL",
+   "chain_fr": "Ethereum pour l'existant, non communiquée pour Open BRL",
+   "rail": "open",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "OneBullEx",
+    "https://www.onebullex.com/news/articles/b3-targets-q1-2027-launch-for-real-pegged-open-brl-stablecoin-with-six-banks-2"
+   ],
+   "name_fr": "B3 et banques brésiliennes",
+   "next": [
+    {
+     "to": "2027-03-31",
+     "label": "Q1 2027",
+     "label_fr": "T1 2027",
+     "text": "Open BRL: launch, already moved back from 2026.",
+     "text_fr": "Open BRL : lancement, déjà repoussé depuis 2026."
+    }
+   ],
+   "token": "MUSD"
+  },
+  {
+   "id": "ecb",
+   "area": "europe",
+   "name": "European Central Bank, Pontes",
+   "what": "Link that lets tokenised securities settle in central bank money.",
+   "what_fr": "Passerelle qui permet de régler des titres tokenisés en monnaie de banque centrale.",
+   "who": "Eurosystem, 13 first participants",
+   "chain": "Connects to Ethereum and to private platforms",
+   "chain_fr": "Reliée à Ethereum et à des plateformes privées",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "European Central Bank",
+    "https://www.ecb.europa.eu/press/financial-stability-publications/macroprudential-bulletin/html/ecb.mpbu202604_02.en.html"
+   ],
+   "name_fr": "Banque centrale européenne, Pontes",
+   "launch": "2026-09-21",
+   "next": [
+    {
+     "to": "2028-06-30",
+     "label": "mid-2028",
+     "label_fr": "mi-2028",
+     "text": "Pontes: settlement day and night, and publication of the Appia plan.",
+     "text_fr": "Pontes : règlement jour et nuit, et publication du plan Appia."
+    }
+   ]
+  },
+  {
+   "id": "qivalis",
+   "area": "europe",
+   "name": "Qivalis, 37 European banks",
+   "what": "EURqi, a euro stablecoin licensed in the Netherlands. Issued to selected partners since early December.",
+   "what_fr": "EURqi, un stablecoin en euros agréé aux Pays-Bas. Émis à des partenaires choisis depuis début décembre.",
+   "who": "BNP Paribas, ING, UniCredit, BBVA, CaixaBank, DZ BANK, KBC, SEB, Danske Bank",
+   "chain": "Ethereum",
+   "chain_fr": "Ethereum",
+   "rail": "public",
+   "state": "pilot",
+   "as_of": "2026-12-24",
+   "src": [
+    "Ledger Insights",
+    "https://www.ledgerinsights.com/bank-backed-stablecoin-qivalis-starts-phased-launch/"
+   ],
+   "name_fr": "Qivalis, 37 banques européennes",
+   "launch": "2026-12-08",
+   "next": [
+    {
+     "to": "2027-03-31",
+     "label": "early 2027",
+     "label_fr": "début 2027",
+     "text": "Qivalis: public listing of the EURqi euro stablecoin.",
+     "text_fr": "Qivalis : cotation publique du stablecoin euro EURqi."
+    }
+   ],
+   "token": "EURQI"
+  },
+  {
+   "id": "sgforge",
+   "area": "europe",
+   "name": "Société Générale-FORGE",
+   "what": "EURCV, now the largest euro stablecoin after the group issued about 500M for its own treasury in December.",
+   "what_fr": "EURCV, premier stablecoin en euros depuis que le groupe en a émis environ 500 M pour sa propre trésorerie en décembre.",
+   "who": "Société Générale, Morpho, Uniswap, MetaMask, Kraken",
+   "chain": "Ethereum first, then other chains",
+   "chain_fr": "Ethereum d'abord, puis d'autres chaînes",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Boursorama",
+    "https://www.boursorama.com/bourse/actualites/enfin-un-stablecoin-euro-digne-de-ce-nom-l-eurcv-de-societe-generale-depasse-celui-de-circle-a1badf984377"
+   ],
+   "since": "2023",
+   "since_fr": "2023",
+   "token": "EURCV"
+  },
+  {
+   "id": "deutsche",
+   "area": "europe",
+   "name": "Deutsche Bank and the Bundesbank",
+   "what": "Custody of ether, bitcoin and stablecoins for institutions, and a tokenised fund platform. The Bundesbank is testing the same private layer two.",
+   "what_fr": "Conservation d'ether, de bitcoin et de stablecoins pour institutions, et plateforme de fonds tokenisés. La Bundesbank teste la même couche 2 privée.",
+   "who": "Deutsche Bank, Taurus, Bitpanda, Bundesbank",
+   "chain": "Ethereum, and ZKsync Prividium",
+   "chain_fr": "Ethereum, et ZKsync Prividium",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Ethereum Institutional",
+    "https://ethereuminstitutional.org/deployments/deutsche-bank-eth-custody"
+   ],
+   "name_fr": "Deutsche Bank et la Bundesbank",
+   "launch": "2026-11-11",
+   "holds": true
+  },
+  {
+   "id": "debonds",
+   "area": "europe",
+   "name": "DZ BANK, NRW.BANK, Seturion, AllUnity",
+   "what": "A German bond issued on Ethereum and settled through Pontes, a licensed settlement platform, and the EURAU stablecoin.",
+   "what_fr": "Une obligation allemande émise sur Ethereum et réglée par Pontes, une plateforme de règlement agréée, et le stablecoin EURAU.",
+   "who": "DZ BANK, NRW.BANK, Boerse Stuttgart, Nasdaq, BNP Paribas, DWS",
+   "chain": "Ethereum, Seturion also private",
+   "chain_fr": "Ethereum, Seturion aussi en privé",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Boerse Stuttgart",
+    "https://group.boerse-stuttgart.com/en/seturion/"
+   ],
+   "launch": "2026-11-17",
+   "token": "EURAU"
+  },
+  {
+   "id": "icsd",
+   "area": "europe",
+   "name": "Clearstream and Euroclear",
+   "what": "Shared network for digital securities, starting with the €16T eurobond market.",
+   "what_fr": "Réseau partagé de titres numériques, à commencer par le marché des euro-obligations, 16 000 Md€.",
+   "who": "Deutsche Börse, Euroclear",
+   "chain": "Not disclosed",
+   "chain_fr": "Non communiquée",
+   "rail": "open",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "Stablecoin Insider",
+    "https://stablecoininsider.org/clearstream-euroclear-digital-asset-network-2028/"
+   ],
+   "name_fr": "Clearstream et Euroclear",
+   "next": [
+    {
+     "to": "2028-12-31",
+     "label": "2028",
+     "label_fr": "2028",
+     "text": "Clearstream and Euroclear: first phase of the eurobond network.",
+     "text_fr": "Clearstream et Euroclear : première phase du réseau d'euro-obligations."
+    }
+   ]
+  },
+  {
+   "id": "uk",
+   "area": "europe",
+   "name": "UK Treasury, Bank of England, FCA",
+   "what": "DIGIT, the first digital government bond, and a testing regime for digital securities.",
+   "what_fr": "DIGIT, la première obligation d'État numérique, et un régime d'essai pour les titres numériques.",
+   "who": "HM Treasury, HSBC Orion, London Stock Exchange, Euroclear UK, J.P. Morgan",
+   "chain": "HSBC Orion, private",
+   "chain_fr": "HSBC Orion, privée",
+   "rail": "private",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "Stablecoin Insider",
+    "https://stablecoininsider.org/uk-tokenisation-roadmap-fca-bank-of-england/"
+   ],
+   "name_fr": "Trésor britannique, Banque d'Angleterre, FCA",
+   "next": [
+    {
+     "to": "2027-03-31",
+     "label": "Q1 2027",
+     "label_fr": "T1 2027",
+     "text": "DIGIT: issue of the first UK digital government bond.",
+     "text_fr": "DIGIT : émission de la première obligation d'État britannique numérique."
+    },
+    {
+     "to": "2027-10-31",
+     "label": "October 2027",
+     "label_fr": "octobre 2027",
+     "text": "United Kingdom: full stablecoin rules take effect.",
+     "text_fr": "Royaume-Uni : entrée en vigueur du régime complet des stablecoins."
+    }
+   ]
+  },
+  {
+   "id": "swiss",
+   "area": "europe",
+   "name": "Swiss National Bank, SIX, UBS, ZKB",
+   "what": "Central bank money on a digital exchange, a link settling Ethereum assets in francs, a UBS money-market fund, and ether for retail clients.",
+   "what_fr": "Monnaie de banque centrale sur une bourse numérique, passerelle réglant en francs des actifs sur Ethereum, fonds monétaire UBS, et ether pour les particuliers.",
+   "who": "SNB, SIX, SeturionX, UBS, Zürcher Kantonalbank, PostFinance",
+   "chain": "Ethereum, and the SIX platform",
+   "chain_fr": "Ethereum, et la plateforme de SIX",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Swiss National Bank",
+    "https://www.snb.ch/en/the-snb/mandates-goals/payment-transactions/projekt_helvetia"
+   ],
+   "name_fr": "Banque nationale suisse, SIX, UBS, ZKB",
+   "since": "2023, extended",
+   "since_fr": "2023, prolongé",
+   "next": [
+    {
+     "to": "2028-06-30",
+     "label": "June 2028",
+     "label_fr": "juin 2028",
+     "text": "Swiss National Bank: end of the extended Helvetia pilot.",
+     "text_fr": "Banque nationale suisse : fin du pilote Helvetia prolongé."
+    }
+   ],
+   "holds": true
+  },
+  {
+   "id": "japan",
+   "area": "asia",
+   "name": "MUFG, SMBC, Mizuho",
+   "what": "Joint yen stablecoin for companies, aiming at ¥1T by 2028. SBI's yen token is already on Ethereum.",
+   "what_fr": "Stablecoin yen commun pour les entreprises, avec 1 000 Md¥ visés en 2028. Le jeton yen de SBI est déjà sur Ethereum.",
+   "who": "MUFG, SMBC, Mizuho, Progmat, SBI Shinsei",
+   "chain": "Progmat, which supports Ethereum among others",
+   "chain_fr": "Progmat, compatible avec Ethereum entre autres",
+   "rail": "public",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "Bitcoin.com News",
+    "https://news.bitcoin.com/japans-3-biggest-banks-join-forces-to-launch-yen-stablecoin-by-march-2027/"
+   ],
+   "next": [
+    {
+     "to": "2027-03-31",
+     "label": "by 31 March 2027",
+     "label_fr": "d'ici le 31 mars 2027",
+     "text": "Japan: first commercial payments in the three megabanks' yen stablecoin.",
+     "text_fr": "Japon : premiers paiements commerciaux avec le stablecoin yen des trois grandes banques."
+    }
+   ],
+   "token": "JPYSC"
+  },
+  {
+   "id": "hongkong",
+   "area": "asia",
+   "name": "Hong Kong Monetary Authority, HSBC",
+   "what": "Settlement between banks in central bank money day and night, and RedCoin, HSBC's stablecoin in Hong Kong dollars.",
+   "what_fr": "Règlement entre banques en monnaie de banque centrale jour et nuit, et RedCoin, le stablecoin de HSBC en dollars de Hong Kong.",
+   "who": "HKMA, HSBC, Standard Chartered, Bank of China HK, ICBC Asia",
+   "chain": "Private ledger",
+   "chain_fr": "Registre privé",
+   "rail": "private",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "HKMA",
+    "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/"
+   ],
+   "name_fr": "Autorité monétaire de Hong Kong, HSBC",
+   "launch": "2026-11-02"
+  },
+  {
+   "id": "singapore",
+   "area": "asia",
+   "name": "Monetary Authority of Singapore, DBS",
+   "what": "Pilots for deposits and stablecoins between banks. DBS issues notes and gold on Ethereum.",
+   "what_fr": "Pilotes de dépôts et de stablecoins entre banques. DBS émet des titres et de l'or sur Ethereum.",
+   "who": "MAS, DBS, OCBC, UOB, Standard Chartered, Partior",
+   "chain": "Ethereum, and Partior in private",
+   "chain_fr": "Ethereum, et Partior en privé",
+   "rail": "public",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "Mordor Intelligence",
+    "https://www.mordorintelligence.com/industry-reports/singapore-tokenized-deposit-market"
+   ],
+   "name_fr": "Autorité monétaire de Singapour, DBS",
+   "since": "September 2025",
+   "since_fr": "Septembre 2025",
+   "next": [
+    {
+     "to": "2027-03-31",
+     "label": "Q1 2027",
+     "label_fr": "T1 2027",
+     "text": "Partior and the London Stock Exchange Group: commercial settlement across several banks.",
+     "text_fr": "Partior et le groupe London Stock Exchange : règlement commercial entre plusieurs banques."
+    }
+   ]
+  },
+  {
+   "id": "australia",
+   "area": "asia",
+   "name": "Reserve Bank of Australia, Project Acacia",
+   "what": "Twenty experiments with tokenised markets, twelve with real money. The report is published, and no service has been decided.",
+   "what_fr": "Vingt expériences de marchés tokenisés, dont douze avec de l'argent réel. Le rapport est publié, aucun service n'est décidé.",
+   "who": "RBA, ANZ, Commonwealth Bank, Westpac, NAB",
+   "chain": "Several, public and private",
+   "chain_fr": "Plusieurs, publiques et privées",
+   "rail": "open",
+   "state": "pilot",
+   "as_of": "2026-12-24",
+   "src": [
+    "Project Acacia",
+    "https://acacia.rem.money/project"
+   ],
+   "name_fr": "Banque de réserve d'Australie, Project Acacia",
+   "since": "Completed May 2026",
+   "since_fr": "Terminé en mai 2026"
+  },
+  {
+   "id": "korea",
+   "area": "asia",
+   "name": "Bank of Korea and commercial banks",
+   "what": "Second phase of deposit tokens, a platform for digital securities and won stablecoins, all waiting for legislation.",
+   "what_fr": "Deuxième phase des jetons de dépôt, plateforme de titres numériques et stablecoins en wons, le tout suspendu à la loi.",
+   "who": "Bank of Korea, KSD, Hana, KB, Shinhan, Woori",
+   "chain": "Not decided",
+   "chain_fr": "Non décidée",
+   "rail": "open",
+   "state": "planned",
+   "as_of": "2026-12-24",
+   "src": [
+    "BVNK",
+    "https://www.bvnk.com/blog/global-stablecoin-regulations-2026"
+   ],
+   "name_fr": "Banque de Corée et banques commerciales",
+   "next": [
+    {
+     "to": "2027-12-31",
+     "label": "2027",
+     "label_fr": "2027",
+     "text": "South Korea: securities platform and won stablecoin law.",
+     "text_fr": "Corée du Sud : plateforme de titres et loi sur les stablecoins en wons."
+    }
+   ]
+  },
+  {
+   "id": "uae",
+   "area": "gulf",
+   "name": "First Abu Dhabi Bank, Standard Chartered",
+   "what": "DDSC, a licensed dirham stablecoin, and purchase of ether for institutions in Dubai.",
+   "what_fr": "DDSC, un stablecoin en dirhams agréé, et achat d'ether pour les institutions à Dubaï.",
+   "who": "FAB, IHC, Standard Chartered, BlackRock",
+   "chain": "ADI Chain, a layer two, and Ethereum",
+   "chain_fr": "ADI Chain, une couche 2, et Ethereum",
+   "rail": "l2",
+   "state": "live",
+   "as_of": "2026-12-24",
+   "src": [
+    "CoinStats",
+    "https://coinstats.app/ai/a/fundamental-analysis-adi-token"
+   ],
+   "since": "February 2026",
+   "since_fr": "Février 2026",
+   "token": "DDSC",
+   "holds": true
+  },
+  {
+   "id": "africa",
+   "area": "gulf",
+   "name": "Standard Bank, FirstRand, Apeiro",
+   "what": "South African banks in the Swift pilot, and Kenyan health claims checked on a layer two.",
+   "what_fr": "Banques sud-africaines dans le pilote Swift, et remboursements de santé kenyans vérifiés sur une couche 2.",
+   "who": "Standard Bank, FirstRand, Apeiro",
+   "chain": "Swift's private ledger, and ADI Chain",
+   "chain_fr": "Registre privé de Swift, et ADI Chain",
+   "rail": "private",
+   "state": "pilot",
+   "as_of": "2026-12-24",
+   "src": [
+    "Afriqash",
+    "https://afriqash.com/article-report/stablecoins-en-afrique/"
+   ],
+   "since": "July 2026",
+   "since_fr": "Juillet 2026"
+  }
+ ],
+ "actors_as_of": "2026-12-24",
+ "actors": [
+  {
+   "id": "rules",
+   "name": "Those who set the rules",
+   "name_fr": "Ceux qui fixent les règles",
+   "sub": "Central banks and market infrastructure",
+   "sub_fr": "Banques centrales et infrastructures de marché",
+   "holds": "They decide what counts as settled, and how much capital a bank must set aside. Current Basel rules penalise assets on public chains; a review is under way.",
+   "holds_fr": "Elles décident de ce qui vaut règlement, et du capital qu'une banque doit immobiliser. Les règles de Bâle pénalisent aujourd'hui les actifs sur chaînes publiques ; une révision est en cours.",
+   "list": [
+    {
+     "n": "DTCC",
+     "m": "$114T in custody",
+     "m_fr": "114 000 Md$ conservés"
+    },
+    {
+     "n": "European Central Bank",
+     "m": "Pontes"
+    },
+    {
+     "n": "Swift",
+     "m": "11,500 institutions",
+     "m_fr": "11 500 établissements"
+    },
+    {
+     "n": "Clearstream, Euroclear",
+     "m": "€16T of eurobonds",
+     "m_fr": "16 000 Md€ d'euro-obligations"
+    },
+    {
+     "n": "The Clearing House",
+     "m": "$2T a day",
+     "m_fr": "2 000 Md$ par jour"
+    },
+    {
+     "n": "HKMA",
+     "m": "EnsembleTX"
+    },
+    {
+     "n": "MAS",
+     "m": "Guardian, BLOOM"
+    },
+    {
+     "n": "Bank of England, FCA",
+     "m": "DIGIT"
+    },
+    {
+     "n": "Swiss National Bank",
+     "m": "Helvetia"
+    },
+    {
+     "n": "Reserve Bank of Australia",
+     "m": "Acacia"
+    },
+    {
+     "n": "Boerse Stuttgart",
+     "m": "Seturion"
+    }
+   ]
+  },
+  {
+   "id": "capital",
+   "name": "Those who bring the money",
+   "name_fr": "Ceux qui apportent l'argent",
+   "sub": "Asset managers and payment networks",
+   "sub_fr": "Gérants d'actifs et réseaux de paiement",
+   "holds": "They sell the funds and issue the dollars. Several also back a rival: Circle has built Arc, and Stripe has built Tempo.",
+   "holds_fr": "Ils vendent les fonds et émettent les dollars. Plusieurs soutiennent aussi un concurrent : Circle a bâti Arc, et Stripe a bâti Tempo.",
+   "list": [
+    {
+     "n": "BlackRock",
+     "m": "ETHA, ETHB, BUIDL"
+    },
+    {
+     "n": "Tether",
+     "k": "USDT"
+    },
+    {
+     "n": "Circle",
+     "k": "USDC"
+    },
+    {
+     "n": "Open USD",
+     "k": "OUSD"
+    },
+    {
+     "n": "Visa",
+     "m": "$20B a year in stablecoins",
+     "m_fr": "20 Md$ par an en stablecoins"
+    },
+    {
+     "n": "Mastercard",
+     "m": "BVNK"
+    },
+    {
+     "n": "Stripe",
+     "m": "Bridge, Tempo"
+    },
+    {
+     "n": "Fidelity",
+     "m": "FETH"
+    },
+    {
+     "n": "Franklin Templeton",
+     "m": "BENJI"
+    },
+    {
+     "n": "Amundi",
+     "m": "3 funds",
+     "m_fr": "3 fonds"
+    },
+    {
+     "n": "UBS",
+     "m": "uMINT"
+    },
+    {
+     "n": "Apollo",
+     "m": "ACRED"
+    },
+    {
+     "n": "BNY",
+     "m": "custody, staking",
+     "m_fr": "conservation, staking"
+    },
+    {
+     "n": "State Street",
+     "m": "SSCXX"
+    },
+    {
+     "n": "WisdomTree",
+     "m": "WTGXX"
+    },
+    {
+     "n": "Invesco",
+     "m": "2 funds",
+     "m_fr": "2 fonds"
+    },
+    {
+     "n": "Baillie Gifford",
+     "m": "BAGEY"
+    }
+   ]
+  },
+  {
+   "id": "banks",
+   "name": "Those who hold the clients",
+   "name_fr": "Ceux qui détiennent les clients",
+   "sub": "Commercial banks and brokers",
+   "sub_fr": "Banques commerciales et courtiers",
+   "holds": "They hold deposits and accounts. Offering ether to existing clients creates purchases; issuing a coin creates activity.",
+   "holds_fr": "Elles tiennent les dépôts et les comptes. Proposer de l'ether aux clients existants crée des achats ; émettre un jeton crée de l'activité.",
+   "list": [
+    {
+     "n": "J.P. Morgan",
+     "m": "Kinexys"
+    },
+    {
+     "n": "Qivalis",
+     "m": "37 banks",
+     "m_fr": "37 banques"
+    },
+    {
+     "n": "Project Faro",
+     "m": "21 institutions",
+     "m_fr": "21 établissements"
+    },
+    {
+     "n": "HSBC",
+     "m": "Orion, RedCoin"
+    },
+    {
+     "n": "SG-FORGE",
+     "k": "EURCV"
+    },
+    {
+     "n": "Deutsche Bank",
+     "m": "30 countries",
+     "m_fr": "30 pays"
+    },
+    {
+     "n": "MUFG, SMBC, Mizuho",
+     "m": "yen"
+    },
+    {
+     "n": "Standard Chartered",
+     "m": "Hong Kong, Dubai",
+     "m_fr": "Hong Kong, Dubaï"
+    },
+    {
+     "n": "DBS",
+     "m": "gold, notes",
+     "m_fr": "or, titres"
+    },
+    {
+     "n": "FAB, IHC",
+     "k": "DDSC"
+    },
+    {
+     "n": "Cari Network",
+     "m": "5 banks",
+     "m_fr": "5 banques"
+    },
+    {
+     "n": "Charles Schwab",
+     "m": "40.5M accounts",
+     "m_fr": "40,5 M de comptes"
+    },
+    {
+     "n": "Morgan Stanley",
+     "m": "E*TRADE"
+    },
+    {
+     "n": "DZ BANK",
+     "m": "meinKrypto"
+    }
+   ]
+  },
+  {
+   "id": "native",
+   "name": "Those born on the network",
+   "name_fr": "Ceux qui sont nés sur le réseau",
+   "sub": "Layer twos, applications and ether treasuries",
+   "sub_fr": "Couches 2, applications et trésoreries d'ether",
+   "holds": "They generate most of the fees and hold the largest single positions. Bitmine alone owns as much ether as all US funds together.",
+   "holds_fr": "Ils génèrent l'essentiel des frais et détiennent les plus grosses positions. Bitmine possède à elle seule autant d'ether que tous les fonds américains réunis.",
+   "list": [
+    {
+     "n": "Coinbase",
+     "k": "base"
+    },
+    {
+     "n": "Robinhood",
+     "k": "robinhood"
+    },
+    {
+     "n": "Kraken",
+     "k": "ink"
+    },
+    {
+     "n": "Bitmine",
+     "k": "BMNR"
+    },
+    {
+     "n": "SharpLink",
+     "k": "SBET"
+    },
+    {
+     "n": "Lido",
+     "k": "lido"
+    },
+    {
+     "n": "Aave",
+     "k": "aave"
+    },
+    {
+     "n": "Morpho",
+     "k": "morpho"
+    },
+    {
+     "n": "Uniswap",
+     "k": "uniswap_vol30"
+    },
+    {
+     "n": "Sky",
+     "k": "maker"
+    },
+    {
+     "n": "Ethena",
+     "k": "ethena"
+    },
+    {
+     "n": "Lighter, Variational",
+     "m": "leveraged trading",
+     "m_fr": "trading à effet de levier"
+    },
+    {
+     "n": "Ondo, Securitize",
+     "m": "tokenised securities",
+     "m_fr": "titres tokenisés"
+    },
+    {
+     "n": "Ant Group",
+     "m": "Jovay"
+    },
+    {
+     "n": "PayPal",
+     "k": "PYUSD"
+    },
+    {
+     "n": "Revolut",
+     "m": "EURR"
+    },
+    {
+     "n": "Matter Labs, Consensys",
+     "m": "software",
+     "m_fr": "logiciels"
+    },
+    {
+     "n": "Chainlink",
+     "m": "data",
+     "m_fr": "données"
+    }
+   ]
+  },
+  {
+   "id": "frontier",
+   "name": "Those who may matter later",
+   "name_fr": "Ceux qui compteront peut-être",
+   "sub": "Technology groups, states and specialists",
+   "sub_fr": "Groupes technologiques, États et spécialistes",
+   "holds": "They set standards for agents, identity and provenance. Little ether is involved today.",
+   "holds_fr": "Ils fixent des normes pour les agents, l'identité et la provenance. Peu d'ether est en jeu aujourd'hui.",
+   "list": [
+    {
+     "n": "Google",
+     "m": "AP2"
+    },
+    {
+     "n": "Cloudflare",
+     "m": "x402"
+    },
+    {
+     "n": "Bhutan",
+     "m": "national identity",
+     "m_fr": "identité nationale"
+    },
+    {
+     "n": "US Department of Commerce",
+     "m": "GDP, inflation",
+     "m_fr": "PIB, inflation"
+    },
+    {
+     "n": "LVMH, Prada",
+     "m": "Aura"
+    },
+    {
+     "n": "Sony",
+     "m": "Soneium"
+    },
+    {
+     "n": "Polymarket",
+     "k": "polymarket_vol30"
+    },
+    {
+     "n": "World",
+     "m": "18M people",
+     "m_fr": "18 M de personnes"
+    },
+    {
+     "n": "Ronin, Immutable",
+     "m": "games",
+     "m_fr": "jeux"
+    },
+    {
+     "n": "EY",
+     "m": "OpsChain"
+    },
+    {
+     "n": "EigenCloud",
+     "k": "eigencloud"
+    }
+   ]
+  }
+ ],
+ "figures": {
+  "funds": {
+   "us": 6.12,
+   "other": 0.9,
+   "staked_other": 0.5,
+   "as_of": "2026-12-22",
+   "src": [
+    "CoinStats",
+    "https://coinstats.app/etf/ethereum/"
+   ]
+  },
+  "companies": {
+   "staked": 6.56,
+   "as_of": "2026-12-24",
+   "src": [
+    "CoinGecko",
+    "https://www.coingecko.com/en/treasuries/ethereum/companies"
+   ]
+  },
+  "queue": {
+   "exit": 1.45,
+   "entry": 0.337,
+   "as_of": "2026-12-15",
+   "src": [
+    "BigGo Finance",
+    "https://finance.biggo.com/news/620a7ce4-758e-4916-aa6a-e26d2c3a885e"
+   ]
+  },
+  "subfunds": {
+   "list": [
+    [
+     "Grayscale Mini",
+     0.877
+    ],
+    [
+     "Grayscale ETHE",
+     0.73
+    ],
+    [
+     "BlackRock ETHB",
+     0.221
+    ]
+   ],
+   "as_of": "2026-12-22"
+  },
+  "rwa": {
+   "l1": 0.344,
+   "l2": 0.065,
+   "as_of": "2026-11-30",
+   "src": [
+    "Stobox",
+    "https://www.stobox.io/reports/state-of-rwa-2026"
+   ]
+  },
+  "deployments": {
+   "l1": 0.803,
+   "l2": 0.123,
+   "n": 122,
+   "as_of": "2026-12-24",
+   "src": [
+    "Ethereum Institutional",
+    "https://ethereuminstitutional.org/deployments"
+   ]
+  }
+ }
+}
