@@ -5,6 +5,10 @@ name: Probe feeds
 
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: Script under tools/ to run
+        default: probe.py
 
 jobs:
   probe:
@@ -18,4 +22,5 @@ jobs:
       - name: Probe
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
-        run: python -u tools/probe.py
+          SCRIPT: ${{ inputs.script }}
+        run: python -u "tools/$(basename "$SCRIPT")"
