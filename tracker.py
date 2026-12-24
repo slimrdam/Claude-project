@@ -170,7 +170,7 @@ def l2():
     txs = {o: tot("txcount", o, now) / 30 for o in by["txcount"]}
     if not sum(fees.values()) or not sum(rent.values()):
         raise RuntimeError("layer-two fees or rent are empty")
-    top = lambda d: [[k, round(v)] for k, v in sorted(d.items(), key=lambda x: -x[1])[:4]]
+    top = lambda d: [[k, round(v)] for k, v in sorted(d.items(), key=lambda x: -x[1])[:8]]
     return {"l1_fees": round(tot("fees_paid_usd", "ethereum", now)),
             "l1_prev": round(tot("fees_paid_usd", "ethereum", then)),
             "fees": round(sum(fees.values())), "rent": round(sum(rent.values())),
@@ -400,7 +400,8 @@ def review(today):
     A = json.loads((ROOT / "adoption.json").read_text())
     for p in U["programmes"]:
         late += [f"{p['id']}: {n['text']}" for n in p.get("next", []) if n["to"] < today]
-    late += [f"calendar: {e['text']}" for e in A["calendar"] if e["date"] < today and not e.get("closed")]
+    late += [f"calendar: {e['text']}" for e in A["calendar"] if e["date"] < today
+             and e["tag"] in ("pq", "eth", "law", "bank") and not e.get("closed")]
     dated = [(f"programme {p['id']}", p["as_of"]) for p in U["programmes"]]
     dated += [(f"use {u['id']}", u["as_of"]) for u in U["uses"]]
     dated += [(f"figure {k}", v["as_of"]) for k, v in U["figures"].items()]

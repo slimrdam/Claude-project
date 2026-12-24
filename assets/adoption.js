@@ -2,7 +2,8 @@
    Part three: adoption. Two narratives with the evidence on both sides, the
    shares of the market Ethereum already holds, and a board of signals.
    Live figures come from tracker.json (tracker.py), dated editorial ones from
-   adoption.json. No signal is rated by hand where a feed exists: each carries a
+   adoption.json; usage.js draws the "uses" and "banks" views from usage.json.
+   No signal is rated by hand where a feed exists: each carries a
    printed rule, and the rating is that rule applied to the figure on screen.
    ============================================================================= */
 Shell.mount("adoption");
@@ -14,7 +15,7 @@ const L = (o, k) => (FR() && o[k + "_fr"]) || o[k];
 const C = { eth: "var(--eth)", btc: "var(--btc)", sbet: "var(--sbet)", up: "var(--up)",
             down: "var(--down)", flat: "var(--neutral)", dim: "var(--ink-3)" };
 const ST = { good: C.up, flat: C.flat, bad: C.down };
-let D = null, T = null, A = null, B = null, fState = "all", fPillar = "all", hover = null;
+let D = null, T = null, A = null, B = null, U = null, view = "case", fTag = "all", fState = "all", fPillar = "all", hover = null;
 
 const cell = (k, v, x, col) => `<div class="cell"><div class="k">${k}</div>` +
   `<div class="v"${col ? ` style="color:${col}"` : ""}>${v}</div><div class="x">${x || ""}</div></div>`;
@@ -159,27 +160,13 @@ function drawAgents() {
 
 /* ------------------------------------------------------------ engines */
 function drawEngines() {
-  const e = A.engines, sk = T.staking || {}, gap = B.bcap - B.ecap, mult = B.bcap / B.ecap;
+  const sk = T.staking || {}, gap = B.bcap - B.ecap, mult = B.bcap / B.ecap;
   $("flip").innerHTML =
     cell(t("ad.flip.gap"), S.big(gap / 1e9, "USD"),
          t("ad.flip.gap.x", { b: S.big(B.bcap / 1e9, "USD"), e: S.big(B.ecap / 1e9, "USD") })) +
     cell(t("ad.flip.price"), S.usd(B.bcap / B.esup, 0), t("ad.flip.price.x", { x: S.num(mult, 1) }), C.eth) +
     cell(t("ad.flip.ratio"), S.num(B.bsup / B.esup, 4), t("ad.flip.ratio.x", { r: S.num(B.ratio, 4) }));
-  const live = k => t("common.live") + " · " + S.date(seen(k));
-  const rows = [
-    ["tvl", T.tvl && T.tvl.share, T.tvl && t("ad.en.of", { a: S.big(T.tvl.eth, "USD"), b: S.big(T.tvl.total, "USD") }) + " · " + live("tvl")],
-    ["stables", T.stables && T.stables.share, T.stables && t("ad.en.of", { a: S.big(T.stables.eth, "USD"), b: S.big(T.stables.total, "USD") }) + " · " + live("stables")],
-    ["rwa", e.rwa.share, L(e.rwa, "note") + src(e.rwa.src) + " · " + t("common.editorial") + " · " + S.date(e.rwa.as_of)],
-    ["staked", sk.share, sk.staked && t("ad.en.staked.x", { n: S.num(sk.staked / 1e6, 1) }) + " · " + live("staking")],
-    ["etf", e.etf.share, L(e.etf, "note") + " · " + t("common.editorial") + " · " + S.date(e.etf.as_of)]
-  ].filter(r => r[1] != null).sort((a, b) => b[1] - a[1]);
-  $("engines").innerHTML = rows.map(([k, v, x]) =>
-    `<div class="br"><span class="n"><b>${t("ad.en." + k)}</b><br><span class="dim" style="font-size:12px;line-height:1.45;display:inline-block">${x}</span></span>` +
-    `<span class="t"><i style="width:${(v * 100).toFixed(1)}%;background:${C.eth}"></i></span>` +
-    `<span class="v">${S.pct(v, 1)}</span></div>`).join("");
-  $("engnote").innerHTML = t("ad.en.note", { iss: S.signed(sk.issuance, 1), fees: T.fees ? musd(T.fees.d30 / 1e6, 0) : "—",
-    ratio: S.num(B.ratio, 4) }) + src(A.events.filter(x => x.src[0] === "Benzinga").map(x => x.src)[0]);
-  $("banks").innerHTML = L(A.banks, "text") + A.banks.src.map(src).join("");
+  $("engnote").innerHTML = t("ad.en.note", { iss: S.signed(sk.issuance, 1) }) + src(A.events.filter(x => x.src[0] === "Benzinga").map(x => x.src)[0]);
 }
 
 /* ------------------------------------------------------------ board */
@@ -240,17 +227,47 @@ function drawSim() {
 }
 
 /* ------------------------------------------------------------ feed */
+const GROUP = { pq: "eth", eth: "eth", bank: "bank", law: "law", macro: "macro", btc: "macro" };
 function drawFeed() {
-  const now = Date.parse(new Date().toISOString().slice(0, 10));
-  const days = d => Math.round((Date.parse(d) - now) / 864e5);
-  const row = (e, tag) => `<div class="e"><span class="d">${S.date(e.date)}${tag ? `<b>${tag}</b>` : ""}</span>` +
+  const now = new Date().toISOString().slice(0, 10);
+  const days = d => Math.round((Date.parse(d) - Date.parse(now)) / 864e5);
+  const mine = e => fTag === "all" || GROUP[e.tag] === fTag;
+  const row = (e, tag) => `<div class="e"><span class="d">${e.by ? L(e, "label") : S.date(e.date)}${tag ? `<b>${tag}</b>` : ""}</span>` +
     `<span>${L(e, "text")}${src(e.src)}</span></div>`;
-  const next = A.calendar.filter(e => days(e.date) >= 0);
+  $("ftag").innerHTML = ["all", "eth", "bank", "law", "macro"].map(k =>
+    `<button data-k="${k}" aria-pressed="${k === fTag}">${t("ad.tag." + k)}</button>`).join("");
+  const all = A.calendar.concat(Usage.dates(U)).filter(mine).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  /* a passed deadline waits for its outcome; market dates simply expire */
+  const late = all.filter(e => e.date < now && !e.closed && e.tag !== "macro" && e.tag !== "btc");
+  $("late").innerHTML = late.length ? `<div class="panel" style="margin-top:14px;border-color:var(--warn)"><h3>${t("ad.late")}</h3>` +
+    `<p class="note" style="margin:6px 0 12px">${t("ad.late.d")}</p><div class="feed">${late.map(e => row(e)).join("")}</div></div>` : "";
+  const next = all.filter(e => e.date >= now);
   $("calendar").innerHTML = next.length ? next.map(e => { const n = days(e.date);
-    return row(e, n === 0 ? t("ad.today") : n === 1 ? t("ad.tomorrow") : t("ad.in", { n })); }).join("")
+    return row(e, e.by ? "" : n === 0 ? t("ad.today") : n === 1 ? t("ad.tomorrow") : t("ad.in", { n })); }).join("")
     : `<p class="note">${t("ad.cal.none")}</p>`;
-  $("events").innerHTML = A.events.map(e => row(e)).join("");
-  $("srcnote").textContent = t("ad.src", { d: S.date(A.as_of), g: T.generated || "—" });
+  const past = A.events.concat(Usage.launches(U)).filter(mine).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0).slice(0, 16);
+  $("events").innerHTML = past.length ? past.map(e => row(e)).join("") : `<p class="note">${t("ad.cal.none")}</p>`;
+  const rv = T.review, n = rv ? rv.late.length + rv.old.length : 0;
+  $("srcnote").textContent = t("ad.src", { d: S.date(A.as_of), g: T.generated || "—" }) +
+    (rv ? " " + (n ? t("ad.src.due", { n, m: rv.checked, k: rv.days }) : t("ad.src.ok", { m: rv.checked, k: rv.days })) : "");
+}
+
+/* ------------------------------------------------------------ views */
+const VIEWS = ["case", "uses", "banks", "signals", "dates"];
+function drawViews() {
+  $("views").innerHTML = VIEWS.map(k => `<button data-k="${k}" aria-pressed="${k === view}">${t("ad.vw." + k)}</button>`).join("");
+  document.querySelectorAll("[data-view]").forEach(e => { e.hidden = e.dataset.view !== view; });
+}
+function go(k, move) {
+  if (!VIEWS.includes(k)) k = "case";
+  view = k; drawViews();
+  if (D && view === "case") drawAgents();               // needs its box on screen to be measured
+  const bar = document.querySelector(".views");
+  if (move && bar.getBoundingClientRect().top <= document.querySelector(".topbar").offsetHeight + 2) {
+    bar.style.position = "static";
+    const y = bar.getBoundingClientRect().top + scrollY - document.querySelector(".topbar").offsetHeight;
+    bar.style.position = ""; scrollTo(0, y);
+  }
 }
 
 /* ------------------------------------------------------------ wiring */
@@ -261,19 +278,26 @@ function render() {
   $("stale").innerHTML = T.stale && T.stale.length ? `<div class="banner">${t("common.stale_market")}</div>` : "";
   drawTop(sg); drawRace(); drawCases("pqcases", "pqsettle", A.pqai);
   drawAgents(); drawCases("aicases", "aisettle", A.agents);
-  drawEngines(); drawBoard(sg); drawChain(); drawSim(); drawFeed();
+  drawEngines(); drawBoard(sg); drawChain(); drawSim(); drawFeed(); drawViews();
+  Usage.render(D, U, { A, cell, src, seen });
 }
 const pick = (box, fn) => $(box).addEventListener("click", e => { const b = e.target.closest("button"); if (b) { fn(b.dataset.k); } });
 pick("fstate", k => { fState = k; drawBoard(signals()); });
 pick("fpillar", k => { fPillar = k; drawBoard(signals()); });
+pick("ftag", k => { fTag = k; drawFeed(); });
+pick("views", k => { history.replaceState(null, "", "#" + k); go(k, true); });
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+go(location.hash.slice(1));
 pick("presets", k => { sim = PRE[k](); drawSim(); });
 ["smnav", "sratio"].forEach((id, i) => $(id).addEventListener("input", e => { if (!sim) return; sim[i] = +e.target.value; drawSim(); }));
 $("aichart").addEventListener("pointermove", e => { const i = e.target.dataset && e.target.dataset.i;
   if (i != null && +i !== hover) { hover = +i; drawAgents(); } });
 $("aichart").addEventListener("pointerleave", () => { hover = null; drawAgents(); });
-window.addEventListener("resize", () => { if (D) drawAgents(); });
+const bar = () => document.querySelector(".page").style.setProperty("--tb", document.querySelector(".topbar").offsetHeight + "px");
+window.addEventListener("resize", () => { bar(); if (D && view === "case") drawAgents(); });
+bar();
 Shell.onLang(render);
-Promise.all([S.loadData(), S.loadJSON("adoption.json")])
-  .then(([d, a]) => { D = d; T = d.tracker || {}; A = a; render(); })
+Promise.all([S.loadData(), S.loadJSON("adoption.json"), S.loadJSON("usage.json")])
+  .then(([d, a, u]) => { D = d; T = d.tracker || {}; A = a; U = u; render(); })
   .catch(e => Shell.fail($("top"), e));
 })();
