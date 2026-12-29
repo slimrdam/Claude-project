@@ -300,7 +300,7 @@ function ratioChart() {
     `<text class="axis" x="${W2 - r + 8}" y="${(Y(v) + 4).toFixed(1)}">${S.num(v, 2)}</text>`; });
   for (let y = 2022; y <= 2030; y += W2 < 500 ? 2 : 1)
     h += `<text class="axis" x="${X(ms(y + "-07-01")).toFixed(1)}" y="${H2 - 7}" text-anchor="middle">${y}</text>`;
-  [["confirm", "var(--up)"], ["void", "var(--down)"]].forEach(([k, c]) => { const y = Y(R.levels[k]).toFixed(1);
+  [["confirm", "var(--ink)"], ["void", "var(--down)"]].forEach(([k, c]) => { const y = Y(R.levels[k]).toFixed(1);
     h += `<line x1="${X(ms("2026-06-01")).toFixed(1)}" x2="${W2 - r}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="1" stroke-dasharray="3 4"/>`; });
   const end = "2027-12-31";
   h += `<path d="${path([[X(ms(R.line.from[0])), Y(R.line.from[1])], [X(ms(end)), Y(lineAt(end))]])}" fill="none" stroke="#e0a33c" stroke-width="1.6"/>`;
@@ -314,7 +314,7 @@ function ratioChart() {
   svg.setAttribute("aria-label", t("pa.r"));
   svg.innerHTML = h;
   $("rkey").innerHTML = [[COL.eth, "pa.r.k.real"], ["#e0a33c", "pa.r.k.line"], [CASE.base, "common.base"], [CASE.bull, "common.bull"],
-    ["var(--up)", "pa.r.k.conf"], ["var(--down)", "pa.r.k.void"]].map(([c, k]) =>
+    ["var(--ink)", "pa.r.k.conf"], ["var(--down)", "pa.r.k.void"]].map(([c, k]) =>
     `<span class="lg"><span class="dash" style="background:${c}"></span>${t(k)}</span>`).join("");
 }
 
@@ -323,7 +323,8 @@ function conditions(now) {
   const add = (id, val, ok) => { if (ok != null) out.push([id, val, ok]); };
   const line = lineAt(now.d);
   if (r) {
-    add("line", S.signed(r.closed[1] / lineAt(r.closed[0]) - 1, 1), r.closed[1] > lineAt(r.closed[0]));
+    const wk = lineAt(new Date(ms(r.closed[0]) + 6 * DAY).toISOString().slice(0, 10));
+    add("line", S.signed(r.closed[1] / wk - 1, 1), r.closed[1] > wk);
     add("d200", r4(r.d200), now.v > r.d200);
     add("high", r4(r.closed[1]), r.closed[1] > L.confirm);
     add("w200", r4(r.w200), now.v > r.w200);
@@ -351,7 +352,7 @@ function ratioView() {
   $("rfigs").innerHTML =
     cell(t("pa.r.now"), r4(v), t("pa.r.st." + st), col) +
     cell(t("pa.r.line"), r4(line), t("pa.r.line.x", { p: S.signed(v / line - 1, 1) })) +
-    cell(t("pa.r.conf"), r4(L.confirm), t("pa.r.conf.x"), "var(--up)") +
+    cell(t("pa.r.conf"), r4(L.confirm), t("pa.r.conf.x")) +
     cell(t("pa.r.void"), r4(L.void), t("pa.r.void.x"), "var(--down)");
   $("rnote").textContent = t("pa.r.note");
   $("rcases").innerHTML = ["base", "bull"].map(k => {

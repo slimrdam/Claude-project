@@ -61,6 +61,7 @@ the file's `stale` field.
 | Ether issued and burned, block size | ultrasound.money, a public node |
 | Bank and payment tokens in circulation | DefiLlama, by token |
 | Deposits per application, Polymarket volume | DefiLlama |
+| ETH/BTC weekly closes, 200-day and 200-week averages | Binance public archive |
 | Euro-area inflation | Eurostat |
 | Status line of the main upgrade proposals | ethereum/EIPs, bitcoin/bips |
 
@@ -114,7 +115,10 @@ published method.
 
 `scenarios.json` holds 49 monthly points per asset per case, December 2026 to
 December 2030, written by `node tools/draw_paths.js <eth> <btc> <date>` from a
-few waypoints per path. The 2030 targets come from `assumptions.json`. `previous`
+few waypoints per path. Two things are drawn, bitcoin and ETH/BTC; ether is their
+product. `ratio` holds the resistance line and the levels the page watches: a weekly
+close above `confirm` confirms the December 2026 break, a ratio under `void` cancels
+the assumption, and the page then says both routes have to be redrawn. The 2030 targets come from `assumptions.json`. `previous`
 keeps the outgoing drawing's anchor and expectation, and the page states how it fared.
 
 These are drawings, not predictions. Live spot is plotted over them and the page
