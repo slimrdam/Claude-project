@@ -262,6 +262,23 @@ def agents():
     return out
 
 
+def ratio():
+    """Ether priced in bitcoin: weekly closes since late 2021, and the two long averages.
+
+    The last weekly row is the week in progress, so `closed` is the last finished one."""
+    def k(iv, limit):
+        return get("https://data-api.binance.vision/api/v3/klines"
+                   f"?symbol=ETHBTC&interval={iv}&limit={limit}").json()
+    w, d = k("1w", 500), k("1d", 201)
+    wc, dc = [float(x[4]) for x in w], [float(x[4]) for x in d]
+    if len(wc) < 400 or len(dc) < 200 or not 0.005 < wc[-1] < 0.3:
+        raise RuntimeError(f"{len(wc)} weeks, {len(dc)} days, last {wc[-1]}")
+    rows = [[_day(x[0] / 1000), round(float(x[4]), 5)] for x in w]
+    return {"last": round(dc[-1], 5), "as_of": _day(d[-1][0] / 1000), "closed": rows[-2],
+            "d200": round(sum(dc[-200:]) / 200, 5), "w200": round(sum(wc[-200:]) / 200, 5),
+            "weeks": [r for r in rows if r[0] >= "2021-11"]}
+
+
 def etf(coin):
     """Net flows into the US spot funds, Farside. Parentheses are outflows."""
     html = get(f"https://farside.co.uk/{coin}/").text
@@ -380,7 +397,7 @@ def specs():
 
 BLOCKS = {"caps": caps, "stables": stables, "tvl": tvl, "staking": staking, "basefee": basefee,
           "fees": fees, "activity": activity, "agents": agents, "l2": l2, "burn": burn,
-          "tokens": tokens, "apps": apps,
+          "tokens": tokens, "apps": apps, "ratio": ratio,
           "etf_btc": lambda: etf("btc"), "etf_eth": lambda: etf("eth"),
           "strategy": strategy, "treasuries": treasuries, "fed": fed, "yields": yields,
           "realized": realized, "hicp": hicp, "specs": specs}

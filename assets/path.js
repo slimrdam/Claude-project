@@ -274,6 +274,95 @@ function driftBox() {
     ? `<div class="banner">${t("pa.anchor.warn",{pct:SC.drift_warn_pct+" %"})}</div>` : "";
 }
 
+/* ---------------------------------------------------------- ether in bitcoin */
+/* Everything here is read against SC.ratio: the resistance line, the levels and
+   the two drawn routes. History and averages are live (tracker.json > ratio). */
+const DAY = 864e5, ms = d => Date.parse(d);
+function lineAt(date) {
+  const L = SC.ratio.line, a = ms(L.from[0]), b = ms(L.to[0]);
+  return L.from[1] * Math.pow(L.to[1] / L.from[1], (ms(date) - a) / (b - a));
+}
+const r4 = v => S.num(v, 4);
+function ratioNow() {
+  const T = (D && D.tracker) || {}, r = T.ratio;
+  return r ? { v: r.last, d: r.as_of, r } : { v: D.market.ethbtc, d: D.market.as_of.slice(0, 10), r: null };
+}
+
+function ratioChart() {
+  const svg = $("rchart"), R = SC.ratio, hist = (ratioNow().r || { weeks: [] }).weeks;
+  const W2 = Math.max(300, Math.min(920, svg.parentNode.clientWidth - 26)), H2 = W2 < 500 ? 300 : 360;
+  const l = 6, r = 52, tp = 12, bt = 26, x0 = ms("2021-11-01"), x1 = ms("2031-01-15");
+  const X = d => l + (d - x0) / (x1 - x0) * (W2 - l - r);
+  const lo = Math.log(0.015), hi = Math.log(0.115), Y = v => tp + (hi - Math.log(v)) / (hi - lo) * (H2 - tp - bt);
+  const path = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ");
+  let h = "";
+  [0.02, 0.03, 0.04, 0.06, 0.08, 0.1].forEach(v => { h += `<line class="gl" x1="${l}" x2="${W2 - r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>` +
+    `<text class="axis" x="${W2 - r + 8}" y="${(Y(v) + 4).toFixed(1)}">${S.num(v, 2)}</text>`; });
+  for (let y = 2022; y <= 2030; y += W2 < 500 ? 2 : 1)
+    h += `<text class="axis" x="${X(ms(y + "-07-01")).toFixed(1)}" y="${H2 - 7}" text-anchor="middle">${y}</text>`;
+  [["confirm", "var(--up)"], ["void", "var(--down)"]].forEach(([k, c]) => { const y = Y(R.levels[k]).toFixed(1);
+    h += `<line x1="${X(ms("2026-06-01")).toFixed(1)}" x2="${W2 - r}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="1" stroke-dasharray="3 4"/>`; });
+  const end = "2027-12-31";
+  h += `<path d="${path([[X(ms(R.line.from[0])), Y(R.line.from[1])], [X(ms(end)), Y(lineAt(end))]])}" fill="none" stroke="#e0a33c" stroke-width="1.6"/>`;
+  if (hist.length) h += `<path d="${path(hist.map(q => [X(ms(q[0]) + 6 * DAY), Y(q[1])]))}" fill="none" stroke="${COL.eth}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  /* a scenario point is a month's close; the first one is the day it was drawn */
+  const mEnd = (m, i) => { if (!i) return ms(SC.authored); const [y, k] = m.split("-").map(Number); return Date.UTC(y, k, 0); };
+  ["base", "bull"].forEach(k => { const p = R[k].map((v, i) => [X(mEnd(SC.months[i], i)), Y(v)]), e = p[p.length - 1];
+    h += `<path d="${path(p)}" fill="none" stroke="${CASE[k]}" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 3"/>` +
+      `<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="4" fill="${CASE[k]}"/>`; });
+  svg.setAttribute("viewBox", `0 0 ${W2} ${H2}`);
+  svg.setAttribute("aria-label", t("pa.r"));
+  svg.innerHTML = h;
+  $("rkey").innerHTML = [[COL.eth, "pa.r.k.real"], ["#e0a33c", "pa.r.k.line"], [CASE.base, "common.base"], [CASE.bull, "common.bull"],
+    ["var(--up)", "pa.r.k.conf"], ["var(--down)", "pa.r.k.void"]].map(([c, k]) =>
+    `<span class="lg"><span class="dash" style="background:${c}"></span>${t(k)}</span>`).join("");
+}
+
+function conditions(now) {
+  const T = D.tracker || {}, L = SC.ratio.levels, r = now.r, c = T.caps, out = [];
+  const add = (id, val, ok) => { if (ok != null) out.push([id, val, ok]); };
+  const line = lineAt(now.d);
+  if (r) {
+    add("line", S.signed(r.closed[1] / lineAt(r.closed[0]) - 1, 1), r.closed[1] > lineAt(r.closed[0]));
+    add("d200", r4(r.d200), now.v > r.d200);
+    add("high", r4(r.closed[1]), r.closed[1] > L.confirm);
+    add("w200", r4(r.w200), now.v > r.w200);
+  } else add("line", S.signed(now.v / line - 1, 1), now.v > line);
+  if (c && T.etf_eth && T.etf_btc) {
+    /* flows as a share of each coin's value, or the larger one always wins */
+    const e = T.etf_eth.d5 * 1e6 / c.eth.cap, b = T.etf_btc.d5 * 1e6 / c.btc.cap, bp = v => (v < 0 ? "−" : "+") + S.num(Math.abs(v) * 1e4, 1);
+    add("flows", t("pa.r.bp", { e: bp(e), b: bp(b) }), e > b);
+  }
+  if (T.stables) add("stables", S.pct(T.stables.share, 1), T.stables.share >= 0.5);
+  /* 144 blocks a day at 3.125 bitcoin, until the halving of 2028 */
+  if (T.staking && c) { const e = T.staking.issuance, b = 3.125 * 144 * 365 / c.btc.supply * (new Date() < new Date("2028-04-15") ? 1 : 0.5);
+    add("supply", t("pa.r.sup", { e: S.num(e * 100, 2), b: S.num(b * 100, 2) }), e < b); }
+  if (T.specs) add("pq", T.specs["EIP-8141"] === "Final" ? t("pa.r.pq.yes") : t("pa.r.pq.no"), T.specs["EIP-8141"] === "Final");
+  $("ctitle").textContent = t("pa.r.cond", { a: out.filter(x => x[2]).length, n: out.length });
+  $("conds").innerHTML = out.map(([id, v, ok]) => `<div class="cond" style="--c:${ok ? "var(--up)" : "var(--ink-3)"}"><b>${t("pa.r.c." + id)}</b>` +
+    `<span class="vl">${v}</span><span class="ru">${t("pa.r.c." + id + ".r")}</span><span class="stt">${t(ok ? "pa.r.met" : "pa.r.unmet")}</span></div>`).join("");
+}
+
+function ratioView() {
+  if (!SC.ratio || !D) return;
+  const now = ratioNow(), L = SC.ratio.levels, line = lineAt(now.d), v = now.v;
+  const st = v < L.void ? "void" : v < line ? "back" : (now.r ? now.r.closed[1] : v) > L.confirm ? "conf" : "young";
+  const col = { void: "var(--down)", back: "var(--warn)", conf: "var(--up)", young: "var(--eth)" }[st];
+  $("rfigs").innerHTML =
+    cell(t("pa.r.now"), r4(v), t("pa.r.st." + st), col) +
+    cell(t("pa.r.line"), r4(line), t("pa.r.line.x", { p: S.signed(v / line - 1, 1) })) +
+    cell(t("pa.r.conf"), r4(L.confirm), t("pa.r.conf.x"), "var(--up)") +
+    cell(t("pa.r.void"), r4(L.void), t("pa.r.void.x"), "var(--down)");
+  $("rnote").textContent = t("pa.r.note");
+  $("rcases").innerHTML = ["base", "bull"].map(k => {
+    const p = SC.ratio[k], e = p[p.length - 1];
+    return `<div class="case"><div class="lbl" style="color:${CASE[k]}">${t("common." + k)}</div>` +
+      `<div class="row"><span>${t("pa.r.end")}</span><b>${S.num(e, 3)}</b></div>` +
+      `<p>${t("pa.r." + k + ".ta")}</p><p>${t("pa.r." + k + ".fa")}</p><p>${t("pa.r." + k + ".end")}</p></div>`; }).join("");
+  conditions(now); ratioChart();
+}
+window.addEventListener("resize", () => { if (SC && SC.ratio && D) ratioChart(); });
+
 /* ---------------------------------------------------------------- wiring */
 /* ------------------------------------------------------- monthly momentum */
 /* Both panels are drawn from monthly closes computed in the nightly job, so the
@@ -435,7 +524,7 @@ function render() {
   $("caseseg").querySelectorAll("button[data-k]").forEach(b => {
     if (b.dataset.k !== "both") b.textContent = t("common." + b.dataset.k);
   });
-  driftBox(); stats(); corrections(); ladder(); momentum(); draw();
+  driftBox(); stats(); corrections(); ladder(); momentum(); draw(); ratioView();
 }
 
 $("assetseg").onclick = e => { const b = e.target.closest("button"); if (b) setAsset(b.dataset.a); };
