@@ -10,7 +10,8 @@ const { t } = I18N, S = Shell, $ = id => document.getElementById(id);
 const FR = () => I18N.lang === "fr";
 const L = (o, k) => (FR() && o[k + "_fr"]) || o[k];
 const REACH = { lock: "var(--up)", fees: "var(--eth)", little: "var(--neutral)", none: "var(--ink-3)" };
-const RAIL = { public: "var(--eth)", l2: "#4fb6a8", private: "#6f7c93", open: "var(--ink-3)" };
+const RAIL = { public: "var(--eth)", l2: "#4fb6a8", private: "#6f7c93", open: "var(--ink-3)",
+               none: "var(--ink-3)", other: "#c9825b", mixed: "var(--eth)" };
 const SYM = { USD: "$", EUR: "€", JPY: "¥", AED: "AED", BRL: "R$" };
 let T, A, U, H, fRail = "all", fArea = "all";
 
@@ -145,15 +146,52 @@ function actors() {
       return `<span class="${x.k && v ? "lv" : ""}">${x.n}${v ? `<b>${v}</b>` : ""}</span>`; }).join("") + `</div></details>`).join("");
 }
 
+/* ------------------------------------------------ access: hours and apps */
+const key = (box, list, pre) => { $(box).innerHTML = list.map(k =>
+  `<span class="lg"><span class="sq" style="background:${RAIL[k]}"></span>${t(pre + k)}</span>`).join(""); };
+function access() {
+  const h = T.hood, st = T.stocks, l = T.l2, of = (d, k) => ((d || []).find(x => x[0] === k) || [])[1];
+  const fee = l && of(l.top_fees, "robinhood"), rent = l && of(l.top_rent, "robinhood");
+  const led = U.venues.filter(v => v.ledger), on = led.filter(v => v.rail === "l2" || v.rail === "public").length;
+  const up = h && h.prev30 ? h.d30 / h.prev30 - 1 : null;
+  $("acfigs").innerHTML =
+    H.cell(t("ac.f.net"), on + " / " + led.length, t("ac.f.net.x"), on ? "var(--up)" : "var(--down)") +
+    (st ? H.cell(t("ac.f.stk"), amount(st.cap, "USD"), t("ac.f.stk.x", { n: S.num(st.n, 0) })) : "") +
+    (h ? H.cell(t("ac.f.hood"), amount(h.d30, "USD"), t("ac.f.hood.x", { p: S.signed(up, 0) }), up >= 0 ? "var(--up)" : "var(--down)") : "") +
+    (fee && rent ? H.cell(t("ac.f.rent"), S.pct(rent / fee, 1), t("ac.f.rent.x", { a: amount(rent, "USD"), b: amount(fee, "USD") })) : "");
+  $("venues").innerHTML = U.venues.slice().sort((a, b) => a.hours - b.hours).map(v => {
+    const late = overdue(v), nx = (v.next || [])[0];
+    const s = v.state === "ref" ? "" : late ? t("us.late") : v.launch ? t("ac.since", { d: S.date(v.launch) }) : nx ? L(nx, "label") : t("ac.nodate");
+    return `<div class="br"><span class="n"><b>${L(v, "name")}</b><br><span class="dim" style="font-size:12px;line-height:1.45;display:inline-block">` +
+      `${s ? `<span style="color:var(${late ? "--warn" : v.state === "live" ? "--up" : "--ink-2"})">${s}</span>. ` : ""}${L(v, "text")}${v.src ? H.src(v.src) : ""}${age(v.as_of)}</span></span>` +
+      `<span class="t"><i style="width:${(v.hours / 168 * 100).toFixed(1)}%;background:${RAIL[v.rail]}${v.state === "planned" ? ";opacity:.45" : ""}"></i></span>` +
+      `<span class="v">${S.num(v.hours, v.hours % 1 ? 1 : 0)} h</span></div>`; }).join("");
+  key("venkey", ["none", "l2", "other"], "ac.v.");
+  H.cases("accases", "acsettle", U.access);
+
+  const n = f => U.apps.filter(f).length;
+  $("appcount").innerHTML = t("ac.count", { h: n(a => a.seen === "hidden"), n: U.apps.length, e: n(a => a.rail === "l2"), m: n(a => a.rail === "mixed"), o: n(a => a.rail === "other") });
+  key("appkey", ["l2", "mixed", "other"], "ac.n.");
+  $("applist").innerHTML = U.apps.map(a => { const tk = a.token && (T.tokens || {})[a.token];
+    return `<details class="sig" style="--c:${RAIL[a.rail]}"><summary><span class="nm">${L(a, "name")}</span>` +
+      `<span class="vl">${tk && tk.total ? amount(tk.total, tk.ccy) : ""}</span><span class="ru">${L(a, "see")}</span>` +
+      `<span class="stt">${t("ac.seen." + a.seen)}</span></summary><p><b>${t("ac.under")}</b> ${L(a, "under")}${a.src2 ? H.src(a.src2) : ""}` +
+      `<br><b>${t("ac.net")}</b> ${L(a, "net")}` +
+      (tk && tk.total ? `<br><b>${a.token}</b> ${t("us.tok", { a: amount(tk.total, tk.ccy), p: S.pct(tk.eth / tk.total, 0) })}` : "") +
+      `<br><b>${t("ac.limit")}</b> ${L(a, "limit")}${H.src(a.src)}${age(a.as_of)}</p></details>`; }).join("");
+}
+
 ["frail", "farea"].forEach(id => $(id).addEventListener("click", e => { const b = e.target.closest("button");
   if (!b || !U) return; if (id === "frail") fRail = b.dataset.k; else fArea = b.dataset.k; programmes(); }));
 
 root.Usage = {
-  render(d, u, h) { T = d.tracker || {}; A = h.A; U = u; H = h; feeflow(); lead(); uses(); supply(); stack(); programmes(); actors(); },
+  render(d, u, h) { T = d.tracker || {}; A = h.A; U = u; H = h; feeflow(); lead(); uses(); supply(); stack(); programmes(); actors(); access(); },
   /* the dated half of the programmes, in the shape the calendar and the feed use */
   dates: u => u.programmes.flatMap(p => (p.next || []).map(n => ({ date: n.to, by: true, label: n.label, label_fr: n.label_fr,
-    tag: "bank", text: n.text, text_fr: n.text_fr, src: p.src }))),
+    tag: "bank", text: n.text, text_fr: n.text_fr, src: p.src }))).concat(u.venues.flatMap(p => (p.next || []).map(n => ({ date: n.to,
+    by: true, label: n.label, label_fr: n.label_fr, tag: "xch", text: n.text, text_fr: n.text_fr, src: p.src })))),
   launches: u => u.programmes.filter(p => p.launch).map(p => ({ date: p.launch, tag: "bank",
     text: p.name + ". " + p.what, text_fr: (p.name_fr || p.name) + ". " + p.what_fr, src: p.src }))
+    .concat(u.venues.filter(p => p.launch).map(p => ({ date: p.launch, tag: "xch", text: p.name + ". " + p.text, text_fr: p.name_fr + ". " + p.text_fr, src: p.src })))
 };
 })(window);

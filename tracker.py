@@ -239,6 +239,31 @@ def apps():
     return {k: round(v / 1e9, 2) for k, v in out.items()}
 
 
+def hood():
+    """Everything traded on the exchanges of Robinhood Chain, not stock tokens alone."""
+    j = get("https://api.llama.fi/overview/dexs/robinhood%20chain"
+            "?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true").json()
+    if not j.get("total30d") or not j.get("total60dto30d"):
+        raise RuntimeError("Robinhood Chain volume is empty")
+    return {"d30": round(j["total30d"]), "prev30": round(j["total60dto30d"])}
+
+
+def stocks():
+    """Value of tokenised shares and funds. A floor: only what CoinGecko lists and prices."""
+    seen = {}
+    for page in range(1, 5):
+        rows = get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
+                   f"&category=tokenized-stock&per_page=250&page={page}").json()
+        seen.update({x["id"]: x["market_cap"] or 0 for x in rows})
+        if len(rows) < 250:
+            break
+        time.sleep(3)
+    held = [v for v in seen.values() if v > 0]
+    if len(held) < 50:
+        raise RuntimeError(f"{len(held)} tokenised shares priced")
+    return {"cap": round(sum(held)), "n": len(held)}
+
+
 def agents():
     """x402 settlement volume, as DefiLlama's adapter counts it."""
     j = get("https://api.llama.fi/summary/dexs/x402").json()
@@ -397,7 +422,7 @@ def specs():
 
 BLOCKS = {"caps": caps, "stables": stables, "tvl": tvl, "staking": staking, "basefee": basefee,
           "fees": fees, "activity": activity, "agents": agents, "l2": l2, "burn": burn,
-          "tokens": tokens, "apps": apps, "ratio": ratio,
+          "tokens": tokens, "apps": apps, "ratio": ratio, "hood": hood, "stocks": stocks,
           "etf_btc": lambda: etf("btc"), "etf_eth": lambda: etf("eth"),
           "strategy": strategy, "treasuries": treasuries, "fed": fed, "yields": yields,
           "realized": realized, "hicp": hicp, "specs": specs}
@@ -417,11 +442,15 @@ def review(today):
     A = json.loads((ROOT / "adoption.json").read_text())
     for p in U["programmes"]:
         late += [f"{p['id']}: {n['text']}" for n in p.get("next", []) if n["to"] < today]
+    for v in U["venues"]:
+        late += [f"{v['id']}: {n['text']}" for n in v.get("next", []) if n["to"] < today]
     late += [f"calendar: {e['text']}" for e in A["calendar"] if e["date"] < today
-             and e["tag"] in ("pq", "eth", "law", "bank") and not e.get("closed")]
+             and e["tag"] in ("pq", "eth", "law", "bank", "xch") and not e.get("closed")]
     dated = [(f"programme {p['id']}", p["as_of"]) for p in U["programmes"]]
     dated += [(f"use {u['id']}", u["as_of"]) for u in U["uses"]]
     dated += [(f"figure {k}", v["as_of"]) for k, v in U["figures"].items()]
+    dated += [(f"venue {v['id']}", v["as_of"]) for v in U["venues"] if v["state"] != "ref"]
+    dated += [(f"app {x['id']}", x["as_of"]) for x in U["apps"]] + [("access", U["access"]["as_of"])]
     dated += [("actors", U["actors_as_of"]), ("narratives", A["as_of"])]
     dated += [(f"signal {k}", v["as_of"]) for k, v in A["signals"].items()]
     dated += [(f"engine {k}", v["as_of"]) for k, v in A["engines"].items()]

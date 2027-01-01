@@ -227,7 +227,7 @@ function drawSim() {
 }
 
 /* ------------------------------------------------------------ feed */
-const GROUP = { pq: "eth", eth: "eth", bank: "bank", law: "law", macro: "macro", btc: "macro" };
+const GROUP = { pq: "eth", eth: "eth", bank: "bank", xch: "bank", law: "law", macro: "macro", btc: "macro" };
 function drawFeed() {
   const now = new Date().toISOString().slice(0, 10);
   const days = d => Math.round((Date.parse(d) - Date.parse(now)) / 864e5);
@@ -253,7 +253,7 @@ function drawFeed() {
 }
 
 /* ------------------------------------------------------------ views */
-const VIEWS = ["case", "uses", "banks", "signals", "dates"];
+const VIEWS = ["case", "uses", "access", "banks", "signals", "dates"];
 function drawViews() {
   $("views").innerHTML = VIEWS.map(k => `<button data-k="${k}" aria-pressed="${k === view}">${t("ad.vw." + k)}</button>`).join("");
   document.querySelectorAll("[data-view]").forEach(e => { e.hidden = e.dataset.view !== view; });
@@ -279,7 +279,7 @@ function render() {
   drawTop(sg); drawRace(); drawCases("pqcases", "pqsettle", A.pqai);
   drawAgents(); drawCases("aicases", "aisettle", A.agents);
   drawEngines(); drawBoard(sg); drawChain(); drawSim(); drawFeed(); drawViews();
-  Usage.render(D, U, { A, cell, src, seen });
+  Usage.render(D, U, { A, cell, src, seen, cases: drawCases });
 }
 const pick = (box, fn) => $(box).addEventListener("click", e => { const b = e.target.closest("button"); if (b) { fn(b.dataset.k); } });
 pick("fstate", k => { fState = k; drawBoard(signals()); });

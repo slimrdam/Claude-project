@@ -359,6 +359,36 @@
     "Benzinga",
     "https://www.benzinga.com/crypto/cryptocurrency/26/12/64134014/blackrock-ethereum-tokenization"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "xch",
+   "text": "Nasdaq sets the second quarter of 2027 for Latitude, its market for tokenised shares, on the Canton network.",
+   "text_fr": "Nasdaq fixe au deuxième trimestre 2027 l'ouverture de Latitude, son marché d'actions tokenisées, sur le réseau Canton.",
+   "src": [
+    "CoinDesk",
+    "https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "xch",
+   "text": "NYSE's planned round-the-clock market names Clear Street to settle its trades, on an Avalanche-based ledger. Approval is pending.",
+   "text_fr": "Le futur marché continu de NYSE désigne Clear Street pour régler ses échanges, sur un registre construit avec Avalanche. L'autorisation est attendue.",
+   "src": [
+    "Cryptonomist",
+    "https://en.cryptonomist.ch/2026/12/10/nyse-tokenized-stock-trading/"
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "tag": "xch",
+   "text": "DTCC starts converting US securities into tokens, with 34 securities and 20 firms, on Canton and a private ledger.",
+   "text_fr": "DTCC commence à convertir des titres américains en jetons, avec 34 titres et 20 établissements, sur Canton et un registre privé.",
+   "src": [
+    "Crowdfund Insider",
+    "https://www.crowdfundinsider.com/2026/12/331935-dtcc-tokenization-service-launches-bringing-custodied-assets-to-regulated-digital-markets/"
+   ]
   }
  ],
  "calendar": [
@@ -450,6 +480,19 @@
    "src": [
     "SEC, 10-Q",
     "https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000060/mstr-20260930.htm"
+   ]
+  },
+  {
+   "date": "2027-06-30",
+   "by": true,
+   "label": "First half of 2027",
+   "label_fr": "Premier semestre 2027",
+   "tag": "xch",
+   "text": "DTCC adds Stellar to its token service. Arc and Solana are planned for the second half.",
+   "text_fr": "DTCC ajoute Stellar à son service de jetons. Arc et Solana sont prévus au second semestre.",
+   "src": [
+    "TokenPost",
+    "https://www.tokenpost.com/news/technology/79013"
    ]
   }
  ]

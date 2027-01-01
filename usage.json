@@ -1182,5 +1182,332 @@
     "https://ethereuminstitutional.org/deployments"
    ]
   }
+ },
+ "venues": [
+  {
+   "id": "day",
+   "name": "Classic US session",
+   "name_fr": "Séance américaine classique",
+   "hours": 32.5,
+   "rail": "none",
+   "state": "ref",
+   "text": "9:30 to 16:00 in New York, five days a week.",
+   "text_fr": "De 9 h 30 à 16 h à New York, cinq jours par semaine.",
+   "src": null,
+   "as_of": "2027-01-01"
+  },
+  {
+   "id": "night",
+   "name": "Nasdaq, NYSE Arca and three other US exchanges",
+   "name_fr": "Nasdaq, NYSE Arca et trois autres bourses américaines",
+   "hours": 115,
+   "rail": "none",
+   "state": "live",
+   "text": "Open 23 hours a day, five days a week. $40.3B traded at night in the first week, two thirds of it away from the exchanges.",
+   "text_fr": "Ouvertes 23 heures par jour, cinq jours par semaine. 40,3 Md$ échangés la nuit la première semaine, dont les deux tiers hors des bourses.",
+   "src": [
+    "Massive",
+    "https://massive.com/blog/inside-the-first-week-of-23-5-overnight-trading"
+   ],
+   "as_of": "2027-01-01",
+   "launch": "2026-12-06"
+  },
+  {
+   "id": "lse",
+   "name": "London Stock Exchange, LSE 24",
+   "name_fr": "London Stock Exchange, LSE 24",
+   "hours": 114,
+   "rail": "none",
+   "state": "planned",
+   "text": "A night venue added to the day session, for exchange-traded products first, shares possibly later.",
+   "text_fr": "Une plateforme de nuit ajoutée à la séance de jour, d'abord pour les produits indiciels cotés, peut-être ensuite pour les actions.",
+   "src": [
+    "Morningstar",
+    "https://global.morningstar.com/en-gb/news/alliance-news/1784624504229529500/london-stock-exchange-unveils-plan-for-24-hour-trading-starting-2027"
+   ],
+   "as_of": "2027-01-01",
+   "next": [
+    {
+     "to": "2027-06-30",
+     "label": "First half of 2027",
+     "label_fr": "Premier semestre 2027",
+     "text": "London Stock Exchange: opening of its night venue, LSE 24.",
+     "text_fr": "London Stock Exchange : ouverture de sa plateforme de nuit, LSE 24."
+    }
+   ]
+  },
+  {
+   "id": "latitude",
+   "name": "Nasdaq Latitude, tokenised shares",
+   "name_fr": "Nasdaq Latitude, actions tokenisées",
+   "hours": 161,
+   "rail": "other",
+   "state": "planned",
+   "text": "23 hours a day, weekends included, with the companies' consent. First network: Canton. Awaiting approval.",
+   "text_fr": "23 heures par jour, week-ends compris, avec l'accord des entreprises. Premier réseau : Canton. En attente d'autorisation.",
+   "src": [
+    "Nasdaq",
+    "https://www.stocktitan.net/news/NDAQ/nasdaq-to-launch-issuer-centric-venue-for-tokenized-rgferhn39nae.html"
+   ],
+   "as_of": "2027-01-01",
+   "ledger": true,
+   "next": [
+    {
+     "to": "2027-06-30",
+     "label": "Second quarter of 2027",
+     "label_fr": "Deuxième trimestre 2027",
+     "text": "Nasdaq: opening of Latitude, its market for tokenised shares, if approved.",
+     "text_fr": "Nasdaq : ouverture de Latitude, son marché d'actions tokenisées, sous réserve d'autorisation."
+    }
+   ]
+  },
+  {
+   "id": "cme",
+   "name": "CME, bitcoin and ether futures",
+   "name_fr": "CME, contrats à terme sur bitcoin et ether",
+   "hours": 166,
+   "rail": "none",
+   "state": "live",
+   "text": "The main US futures exchange no longer closes at weekends for crypto, a short weekly maintenance aside.",
+   "text_fr": "La principale bourse américaine de contrats à terme ne ferme plus le week-end pour la crypto, hors une courte maintenance hebdomadaire.",
+   "src": [
+    "CME Group",
+    "https://www.cmegroup.com/media-room/press-releases/2026/6/01/cme-group-announceslaunchof247cryptocurrencyfuturesandoptionstra"
+   ],
+   "as_of": "2027-01-01",
+   "launch": "2026-05-29"
+  },
+  {
+   "id": "nysed",
+   "name": "NYSE Digital, tokenised shares",
+   "name_fr": "NYSE Digital, actions tokenisées",
+   "hours": 168,
+   "rail": "other",
+   "state": "planned",
+   "text": "Round the clock, paid for in stablecoins, on a restricted-access ledger built with Avalanche. Awaiting approval, no date.",
+   "text_fr": "En continu, avec paiement en stablecoins, sur un registre à accès restreint construit avec Avalanche. En attente d'autorisation, sans date.",
+   "src": [
+    "Cryptonomist",
+    "https://en.cryptonomist.ch/2026/12/10/nyse-tokenized-stock-trading/"
+   ],
+   "as_of": "2027-01-01",
+   "ledger": true
+  },
+  {
+   "id": "hood",
+   "name": "Robinhood Chain, stock tokens",
+   "name_fr": "Robinhood Chain, jetons sur actions",
+   "hours": 168,
+   "rail": "l2",
+   "state": "live",
+   "text": "More than 200 stocks and funds in over 120 countries, closed to US residents. Settled on Ethereum.",
+   "text_fr": "Plus de 200 actions et fonds dans plus de 120 pays, fermés aux résidents américains. Règlement sur Ethereum.",
+   "src": [
+    "Thirdweb",
+    "https://blog.thirdweb.com/robinhood-chain-inside-the-ethereum-l2-bringing-tokenized-stocks-to-120-countries/"
+   ],
+   "as_of": "2027-01-01",
+   "launch": "2026-07-01"
+  }
+ ],
+ "apps": [
+  {
+   "id": "robinhood",
+   "name": "Robinhood",
+   "rail": "l2",
+   "seen": "partly",
+   "see": "Shares, funds and contracts bought in an ordinary brokerage app.",
+   "see_fr": "Des actions, des fonds et des contrats achetés dans une application de courtage ordinaire.",
+   "under": "Stock tokens on its own Ethereum layer two. Its chief executive wants an onchain version of everything in the US app, thousands of stock tokens instead of about 200, and private companies at scale.",
+   "under_fr": "Des jetons sur actions, sur sa propre couche 2 d'Ethereum. Son dirigeant veut une version on-chain de tout ce que contient l'application américaine, des milliers de jetons sur actions au lieu d'environ 200, et les sociétés non cotées à grande échelle.",
+   "limit": "These tokens are debt issued by a Jersey company, without shareholder rights. They are closed to US residents and do not qualify for the September exemption.",
+   "limit_fr": "Ces jetons sont une dette émise par une société de Jersey, sans droit d'actionnaire. Ils sont fermés aux résidents américains et exclus de l'exemption de septembre.",
+   "net": "Robinhood Chain",
+   "net_fr": "Robinhood Chain",
+   "src": [
+    "SEC, 10-Q",
+    "https://www.sec.gov/Archives/edgar/data/0001783879/000178387926000167/hood-20260930.htm"
+   ],
+   "as_of": "2027-01-01",
+   "src2": [
+    "The Rollup",
+    "https://www.linkedin.com/posts/therollup_robinhoods-perps-are-live-and-already-doing-activity-7511455070589317120-GxdV"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "rail": "l2",
+   "seen": "partly",
+   "see": "A dollar loan against bitcoin, in a few taps.",
+   "see_fr": "Un prêt en dollars garanti par du bitcoin, en quelques gestes.",
+   "under": "The loan is made by Morpho, a public lending program, on Coinbase's network. About $1.6B was outstanding in autumn 2026.",
+   "under_fr": "Le prêt est accordé par Morpho, un programme de prêt public, sur le réseau de Coinbase. L'encours était d'environ 1,6 Md$ à l'automne 2026.",
+   "limit": "The collateral is mostly bitcoin, and the network pays Ethereum little.",
+   "limit_fr": "La garantie est surtout du bitcoin, et le réseau verse peu à Ethereum.",
+   "net": "Base",
+   "net_fr": "Base",
+   "src": [
+    "CryptoSlate",
+    "https://cryptoslate.com/the-defi-protocol-powering-1-6-billion-in-coinbase-loans-as-crypto-lending-goes-mainstream/"
+   ],
+   "as_of": "2027-01-01"
+  },
+  {
+   "id": "cashapp",
+   "name": "Cash App",
+   "rail": "mixed",
+   "seen": "hidden",
+   "see": "Dollars arriving in the account.",
+   "see_fr": "Des dollars qui arrivent sur le compte.",
+   "under": "USDC received is turned into dollars automatically. Open since May 2026 to eligible customers of an app used by 59M people a month.",
+   "under_fr": "Les USDC reçus sont convertis en dollars automatiquement. Ouvert depuis mai 2026 aux clients éligibles d'une application utilisée par 59 M de personnes par mois.",
+   "limit": "The number of customers who use it is not published.",
+   "limit_fr": "Le nombre de clients qui s'en servent n'est pas publié.",
+   "net": "Solana, Ethereum, Polygon, Arbitrum",
+   "net_fr": "Solana, Ethereum, Polygon, Arbitrum",
+   "src": [
+    "Cash App",
+    "https://cash.app/press/cash-app-stablecoins-all-customers"
+   ],
+   "as_of": "2027-01-01",
+   "launch": "2026-05-27"
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "rail": "mixed",
+   "seen": "partly",
+   "see": "A dollar balance and transfers abroad.",
+   "see_fr": "Un solde en dollars et des transferts à l'étranger.",
+   "under": "PayPal's own dollar token, PYUSD, announced for accounts in 70 markets in March 2026.",
+   "under_fr": "Le jeton dollar de PayPal, PYUSD, annoncé pour les comptes de 70 marchés en mars 2026.",
+   "limit": "The user has to choose it. The number of holders is not published.",
+   "limit_fr": "L'utilisateur doit le choisir. Le nombre de détenteurs n'est pas publié.",
+   "net": "Ethereum, Solana and others",
+   "net_fr": "Ethereum, Solana et d'autres",
+   "src": [
+    "PayPal",
+    "https://newsroom.paypal-corp.com/2026-03-17-PAYPAL-BRINGS-PAYPAL-USD-TO-USERS-ACROSS-70-MARKETS"
+   ],
+   "as_of": "2027-01-01",
+   "token": "PYUSD"
+  },
+  {
+   "id": "revolut",
+   "name": "Revolut",
+   "rail": "mixed",
+   "seen": "partly",
+   "see": "Dollars exchanged for digital dollars one for one.",
+   "see_fr": "Des dollars échangés à parité contre des dollars numériques.",
+   "under": "USDC and USDT, without fee up to a monthly limit, on six networks.",
+   "under_fr": "USDC et USDT, sans frais jusqu'à un plafond mensuel, sur six réseaux.",
+   "limit": "It is an option inside the crypto section, not the default.",
+   "limit_fr": "C'est une option de la rubrique crypto, pas le réglage par défaut.",
+   "net": "Ethereum, Solana, Tron and others",
+   "net_fr": "Ethereum, Solana, Tron et d'autres",
+   "src": [
+    "Revolut",
+    "https://www.revolut.com/blog/post/1-1-stablecoin-conversion/"
+   ],
+   "as_of": "2027-01-01"
+  },
+  {
+   "id": "wu",
+   "name": "Western Union",
+   "rail": "other",
+   "seen": "hidden",
+   "see": "Cash sent abroad, as before.",
+   "see_fr": "De l'argent envoyé à l'étranger, comme avant.",
+   "under": "A dollar token, USDPT, first used to settle between the company and its agents. Started in Bolivia and the Philippines in May 2026.",
+   "under_fr": "Un jeton dollar, USDPT, qui sert d'abord aux règlements entre l'entreprise et ses agents. Lancé en Bolivie et aux Philippines en mai 2026.",
+   "limit": "It runs on Solana and brings nothing to ether.",
+   "limit_fr": "Il fonctionne sur Solana et n'apporte rien à l'ether.",
+   "net": "Solana",
+   "net_fr": "Solana",
+   "src": [
+    "BeInCrypto",
+    "https://beincrypto.com/western-union-usdpt-solana-stablecoin/"
+   ],
+   "as_of": "2027-01-01",
+   "launch": "2026-05-04"
+  },
+  {
+   "id": "meta",
+   "name": "Facebook and Instagram",
+   "rail": "other",
+   "seen": "shown",
+   "see": "Creators' earnings.",
+   "see_fr": "Les revenus des créateurs.",
+   "under": "Payment in USDC for selected creators in Colombia and the Philippines, since April 2026.",
+   "under_fr": "Un versement en USDC pour certains créateurs en Colombie et aux Philippines, depuis avril 2026.",
+   "limit": "Creators must opt in and supply a wallet. The wider launch announced for late 2026 is not confirmed.",
+   "limit_fr": "Le créateur doit en faire la demande et fournir un portefeuille. L'extension annoncée pour fin 2026 n'est pas confirmée.",
+   "net": "Solana, Polygon",
+   "net_fr": "Solana, Polygon",
+   "src": [
+    "Fortune",
+    "https://fortune.com/2026/04/29/meta-stablecoins-crypto-usdc-polygon-solana/"
+   ],
+   "as_of": "2027-01-01",
+   "name_fr": "Facebook et Instagram"
+  }
+ ],
+ "access": {
+  "as_of": "2027-01-01",
+  "for": [
+   {
+    "text": "Coinbase and Robinhood built their own networks, and both settle on Ethereum.",
+    "text_fr": "Coinbase et Robinhood ont créé leur propre réseau, et tous deux règlent sur Ethereum.",
+    "src": [
+     "Decrypt",
+     "https://decrypt.co/resources/what-robinhood-chain-ethereum-layer-2-network-tokenized-stocks"
+    ]
+   },
+   {
+    "text": "Banks close at weekends and stablecoins do not. A market open on Sunday needs money that moves on Sunday, and NYSE plans to accept them.",
+    "text_fr": "Les banques ferment le week-end, pas les stablecoins. Un marché ouvert le dimanche a besoin d'un argent qui circule le dimanche, et NYSE prévoit de les accepter.",
+    "src": [
+     "NYSE",
+     "https://www.tradersmagazine.com/featured_articles/nyse-develops-tokenized-securities-platform/"
+    ]
+   },
+   {
+    "text": "Since 17 September 2026 the SEC has allowed tokenised US shares to trade onchain for five years, under conditions and volume limits.",
+    "text_fr": "Depuis le 17 septembre 2026, la SEC autorise pour cinq ans l'échange on-chain d'actions américaines tokenisées, sous conditions et dans des volumes plafonnés.",
+    "src": [
+     "SEC",
+     "https://www.sec.gov/newsroom/press-releases/2026-90-sec-issues-innovation-exemption-facilitate-trading-tokenized-nms-stock-request-comment"
+    ]
+   }
+  ],
+  "against": [
+   {
+    "text": "The exchanges chose other networks: Canton for Nasdaq, Avalanche for NYSE. DTCC, which keeps the register of US shares, uses Canton and a private ledger, and plans Stellar, Arc and Solana for 2027.",
+    "text_fr": "Les bourses ont choisi d'autres réseaux : Canton pour Nasdaq, Avalanche pour NYSE. DTCC, qui tient le registre des actions américaines, utilise Canton et un registre privé, et prévoit Stellar, Arc et Solana en 2027.",
+    "src": [
+     "TokenPost",
+     "https://www.tokenpost.com/news/technology/79013"
+    ]
+   },
+   {
+    "text": "Longer hours do not require a blockchain. Night trading at Nasdaq and NYSE Arca settles the next business day, as before.",
+    "text_fr": "Des horaires étendus n'exigent pas de blockchain. Les échanges de nuit de Nasdaq et NYSE Arca se règlent le jour ouvré suivant, comme avant.",
+    "src": [
+     "CryptoSlate",
+     "https://cryptoslate.com/wall-street-wants-24-7-trading-but-somebody-has-to-bankroll-the-weekend/"
+    ]
+   },
+   {
+    "text": "Demand at night is thin. The first night reached about 1% of a normal day, with price gaps seven times wider on large US shares.",
+    "text_fr": "La demande de nuit est faible. La première nuit a représenté environ 1 % d'une journée normale, avec des écarts de prix sept fois plus larges sur les grandes actions américaines.",
+    "src": [
+     "Fortune",
+     "https://finance.yahoo.com/markets/stocks/articles/23-5-stock-trading-going-114600857.html"
+    ]
+   }
+  ],
+  "settle": "A US exchange or DTCC adding public Ethereum to its networks, or stock tokens on Robinhood Chain opening to US residents.",
+  "settle_fr": "L'ajout d'Ethereum public par une bourse américaine ou par DTCC, ou l'ouverture aux résidents américains des jetons sur actions de Robinhood Chain."
  }
 }
