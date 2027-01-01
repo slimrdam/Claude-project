@@ -249,9 +249,9 @@ def hood():
 
 
 def stocks():
-    """Value of tokenised shares and funds. A floor: only what CoinGecko lists and prices."""
+    """Value of tokenised shares and funds. The 500 largest CoinGecko lists: the next 500 add about 5%."""
     seen = {}
-    for page in range(1, 5):
+    for page in (1, 2):
         url = ("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
                f"&category=tokenized-stock&per_page=250&page={page}")
         for wait in (20, 35, 0):                         # the free tier allows a few calls a minute

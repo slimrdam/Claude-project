@@ -61,6 +61,8 @@ the file's `stale` field.
 | Ether issued and burned, block size | ultrasound.money, a public node |
 | Bank and payment tokens in circulation | DefiLlama, by token |
 | Deposits per application, Polymarket volume | DefiLlama |
+| Tokenised shares, value of the 500 largest | CoinGecko |
+| Robinhood Chain trading, 30 days | DefiLlama |
 | ETH/BTC weekly closes, 200-day and 200-week averages | Binance public archive |
 | Euro-area inflation | Eurostat |
 | Status line of the main upgrade proposals | ethereum/EIPs, bitcoin/bips |
@@ -102,7 +104,12 @@ Three speeds, one rule: nothing goes stale unannounced.
    shows a warning, the page footnote gives the count, and passed deadlines move to
    "outcome to confirm" by the reader's own clock.
 
-To settle a flagged programme in `usage.json`: if it launched, set `state` to `live`,
+The Access view reads `venues` (exchange hours, and the network of each tokenised
+market) and `apps` from `usage.json`. When an exchange names public Ethereum, set its
+`rail` to `public`: the count at the top of the view follows. `hours` is the open time
+in a normal week, out of 168.
+
+To settle a flagged programme or venue in `usage.json`: if it launched, set `state` to `live`,
 add `launch` (YYYY-MM-DD) and drop the step from `next`; if it slipped, change
 `next[].to` and its label. Either way, update `as_of`. For a calendar row in
 `adoption.json`, set `"closed": true` or move it to `events`.
