@@ -252,12 +252,20 @@ def stocks():
     """Value of tokenised shares and funds. A floor: only what CoinGecko lists and prices."""
     seen = {}
     for page in range(1, 5):
-        rows = get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
-                   f"&category=tokenized-stock&per_page=250&page={page}").json()
+        url = ("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd"
+               f"&category=tokenized-stock&per_page=250&page={page}")
+        for wait in (20, 35, 0):                         # the free tier allows a few calls a minute
+            try:
+                rows = get(url).json()
+                break
+            except RuntimeError:
+                if not wait:
+                    raise
+                time.sleep(wait)
         seen.update({x["id"]: x["market_cap"] or 0 for x in rows})
         if len(rows) < 250:
             break
-        time.sleep(3)
+        time.sleep(12)
     held = [v for v in seen.values() if v > 0]
     if len(held) < 50:
         raise RuntimeError(f"{len(held)} tokenised shares priced")
@@ -362,10 +370,15 @@ def fed():
 
 def yields():
     now = dt.date.today()
-    for y in (now.year, now.year - 1):                   # early January has no rows yet
-        t = get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-                f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
-                f"&field_tdr_date_value={y}&page&_format=csv").text
+    for y in (now.year, now.year - 1):                   # early January: no rows, or no file yet
+        try:
+            t = get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+                    f"daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
+                    f"&field_tdr_date_value={y}&page&_format=csv").text
+        except RuntimeError:
+            if y == now.year and now.month == 1:
+                continue
+            raise
         rows = list(csv.DictReader(io.StringIO(t)))
         if rows:
             m, d, yy = rows[0]["Date"].split("/")
