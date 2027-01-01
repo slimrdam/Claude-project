@@ -118,6 +118,8 @@ add `launch` (YYYY-MM-DD) and drop the step from `next`; if it slipped, change
 judgements. They replace the numerical scores of the source paper, which had no
 published method.
 
+The weekly routine for these entries is in `WEEKLY.md`.
+
 ## The scenario paths
 
 `scenarios.json` holds 49 monthly points per asset per case, December 2026 to

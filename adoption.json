@@ -1,6 +1,6 @@
 {
  "_comment": "Editorial half of the adoption page (part three). NOT auto-refreshed; tracker.json holds the live half. Every block carries its own as_of and the page prints it. Bilingual: *_fr fields are the French copy. In `race`, from/to are decimal years for the target window; to:null means no date has been published. In `signals`, `state` is good / flat / bad and is set by hand against the rule printed on the page.",
- "as_of": "2026-12-24",
+ "as_of": "2027-01-01",
  "race": [
   {
    "who": "Ethereum, accounts",
@@ -40,8 +40,8 @@
    "to": 2028.0,
    "target": "31 March to end-2027",
    "target_fr": "31 mars à fin 2027",
-   "status": "Recovery keys first, validator votes by the end of the year.",
-   "status_fr": "Les clés de secours d'abord, les votes des validateurs d'ici la fin de l'année.",
+   "status": "Recovery keys first, validator votes by the end of the year. Its signature, Ed25519, is one of those NIST closes after 2027.",
+   "status_fr": "Les clés de secours d'abord, les votes des validateurs d'ici la fin de l'année. Sa signature, Ed25519, fait partie de celles que le NIST interdit après 2027.",
    "src": [
     "crypto.news",
     "https://crypto.news/solana-tron-post-quantum-security-upgrade-2027/"
@@ -78,29 +78,52 @@
    ]
   },
   {
-   "who": "Banks, everything",
-   "who_fr": "Banques, ensemble",
+   "who": "US standards, P-256 and Ed25519",
+   "who_fr": "Normes US, P-256 et Ed25519",
    "kind": "bank",
-   "from": 2033.0,
-   "to": 2036.0,
-   "target": "By end-2035",
-   "target_fr": "D'ici fin 2035",
-   "status": "US standards retire today's signatures after 2030 and forbid them after 2035. No binding deadline applies to US banks.",
-   "status_fr": "Les normes américaines déconseillent les signatures actuelles après 2030 et les interdisent après 2035. Aucune échéance contraignante ne vise les banques américaines.",
+   "from": 2027.0,
+   "to": 2028.0,
+   "target": "End-2027",
+   "target_fr": "Fin 2027",
+   "status": "The signatures of most websites and many banking apps. On 30 December NIST closed them to new use after 2027, eight years early. This binds federal systems and those that follow its standards.",
+   "status_fr": "Les signatures de la plupart des sites et de nombreuses applications bancaires. Le 30 décembre, le NIST les a interdites à tout nouvel usage après 2027, huit ans plus tôt que prévu. La règle lie les systèmes fédéraux et ceux qui suivent ses normes.",
    "src": [
     "PostQuantum",
-    "https://postquantum.com/security-pqc/g7-postquantum-roadmap-pqc/"
+    "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+   ]
+  },
+  {
+   "who": "US standards, RSA and P-384",
+   "who_fr": "Normes US, RSA et P-384",
+   "kind": "bank",
+   "from": 2029.0,
+   "to": 2033.0,
+   "target": "2029 to 2032",
+   "target_fr": "2029 à 2032",
+   "status": "Discouraged after 2028, forbidden after 2032, instead of 2035. No binding deadline applies to private US banks.",
+   "status_fr": "Déconseillées après 2028, interdites après 2032, au lieu de 2035. Aucune échéance contraignante ne vise les banques privées américaines.",
+   "src": [
+    "PostQuantum",
+    "https://postquantum.com/pqc-migration-timelines/nist-cryptographic-transition-timeline/"
    ]
   }
  ],
  "pqai": {
   "for": [
    {
-    "text": "On published targets, Ethereum accounts migrate three to eight years before bank systems do.",
-    "text_fr": "Selon les calendriers publiés, les comptes Ethereum migrent trois à huit ans avant les systèmes bancaires.",
+    "text": "The G7 roadmap, which is not binding, places critical bank systems between 2030 and 2032. Ethereum's public target for accounts is three to five years earlier.",
+    "text_fr": "La feuille de route du G7, non contraignante, situe les systèmes bancaires critiques entre 2030 et 2032. L'objectif public d'Ethereum pour les comptes les précède de trois à cinq ans.",
     "src": [
      "PostQuantum",
      "https://postquantum.com/security-pqc/g7-postquantum-roadmap-pqc/"
+    ]
+   },
+   {
+    "text": "The US standards body now agrees on the urgency. On 30 December NIST set the end of 2027 as the limit for new signatures of the size bitcoin and ether use, for anyone bound by its rules.",
+    "text_fr": "L'organisme américain de normalisation confirme l'urgence. Le 30 décembre, le NIST a fixé à fin 2027 la limite des nouvelles signatures de la taille utilisée par le bitcoin et l'ether, pour tous ceux que ses règles engagent.",
+    "src": [
+     "PostQuantum",
+     "https://postquantum.com/pqc-migration-timelines/nist-cryptographic-transition-timeline/"
     ]
    },
    {
@@ -121,6 +144,14 @@
    }
   ],
   "against": [
+   {
+    "text": "Ethereum's lead has narrowed. Banks that follow NIST's new dates would replace their common signatures by the end of 2027, months after Ethereum's target rather than years.",
+    "text_fr": "L'avance d'Ethereum s'est réduite. Les banques qui suivront les nouvelles dates du NIST remplaceraient leurs signatures courantes d'ici fin 2027, quelques mois après l'objectif d'Ethereum et non plusieurs années.",
+    "src": [
+     "PostQuantum",
+     "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+    ]
+   },
    {
     "text": "A target is not a delivery. Glamsterdam has to ship first, on 26 January, and Hegotá has no mainnet date.",
     "text_fr": "Un objectif n'est pas une livraison. Glamsterdam doit d'abord sortir, le 26 janvier, et Hegotá n'a pas de date de lancement.",
@@ -146,8 +177,8 @@
     "text_fr": "Aucune machine capable de casser ces signatures n'existe aujourd'hui. Si la menace recule, la prime au premier arrivé recule avec elle."
    }
   ],
-  "settle": "The specification freeze targeted for 29 December, then a Hegotá mainnet date. A slip beyond the first half of 2027 would weaken the argument; a clean launch would leave it with adoption by users as the only open question.",
-  "settle_fr": "Le gel des spécifications visé pour le 29 décembre, puis une date de lancement de Hegotá. Un report au-delà du premier semestre 2027 affaiblirait l'argument ; un lancement réussi ne laisserait ouverte que la question de l'adoption par les utilisateurs."
+  "settle": "The specification freeze, due on 29 December and not confirmed since, then a Hegotá mainnet date. A slip beyond the first half of 2027 would weaken the argument; a clean launch would leave it with adoption by users as the only open question.",
+  "settle_fr": "Le gel des spécifications, attendu le 29 décembre et non confirmé depuis, puis une date de lancement pour Hegotá. Un report au-delà du premier semestre 2027 affaiblirait l'argument ; un lancement réussi ne laisserait ouverte que la question de l'adoption par les utilisateurs."
  },
  "agents": {
   "for": [
@@ -225,13 +256,13 @@
    ]
   },
   "claims": {
-   "value": 181,
-   "as_of": "2026-12-24",
+   "value": 188,
+   "as_of": "2026-12-31",
    "state": "bad"
   },
   "pq_eth": {
    "state": "flat",
-   "as_of": "2026-12-24",
+   "as_of": "2027-01-01",
    "src": [
     "pq.ethereum.org",
     "https://pq.ethereum.org/briefs/acde251/"
@@ -239,7 +270,7 @@
   },
   "pq_btc": {
    "state": "bad",
-   "as_of": "2026-12-24",
+   "as_of": "2027-01-01",
    "src": [
     "KuCoin",
     "https://www.kucoin.com/blog/bitcoin-shrincs-bip-363-post-quantum-signatures"
@@ -389,6 +420,46 @@
     "Crowdfund Insider",
     "https://www.crowdfundinsider.com/2026/12/331935-dtcc-tokenization-service-launches-bringing-custodied-assets-to-regulated-digital-markets/"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "tag": "pq",
+   "text": "NIST closes P-256 and Ed25519 to new signatures after 2027, eight years earlier than planned. No attack on a system in use is described.",
+   "text_fr": "Le NIST interdit P-256 et Ed25519 pour toute nouvelle signature après 2027, huit ans plus tôt que prévu. Aucune attaque contre un système en usage n'est décrite.",
+   "src": [
+    "PostQuantum",
+    "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "tag": "macro",
+   "text": "Fed minutes: almost all officials expect further rate rises. The 10-year Treasury yield ends the year above 5.1%.",
+   "text_fr": "Compte rendu de la Fed : presque tous les membres attendent de nouvelles hausses. Le taux américain à 10 ans finit l'année au-dessus de 5,1 %.",
+   "src": [
+    "TLDR Daily News",
+    "https://tldrdailynews.com/news/business/economy/fed-minutes-reveal-consensus-for-further-rate-hikes-with-some-officials-open-to-larger-moves-abmycqu6bw"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "tag": "btc",
+   "text": "US bitcoin funds end 2026 with about $7.3B withdrawn, their first year of net outflows.",
+   "text_fr": "Les fonds bitcoin américains terminent 2026 sur environ 7,3 Md$ de retraits nets, leur première année négative.",
+   "src": [
+    "Phemex",
+    "https://phemex.com/news/article/2026-recap-us-spot-btc-eth-etfs-post-billions-in-net-outflows-amid-doubledigit-price-declines-108249"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "tag": "btc",
+   "text": "A second design to protect bitcoin, Hashstone, competes with Waystone. Developers disagree on its safety, and neither has an activation date.",
+   "text_fr": "Un second projet de protection du bitcoin, Hashstone, concurrence Waystone. Les développeurs divergent sur sa sûreté, et aucun n'a de date d'activation.",
+   "src": [
+    "The Block",
+    "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236"
+   ]
   }
  ],
  "calendar": [
@@ -493,6 +564,26 @@
    "src": [
     "TokenPost",
     "https://www.tokenpost.com/news/technology/79013"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "tag": "btc",
+   "text": "Coinbase plans to finish moving the bitcoin it holds into single-use wallets, which reduces exposure without making bitcoin quantum-safe.",
+   "text_fr": "Coinbase prévoit d'achever le transfert des bitcoins qu'elle conserve vers des portefeuilles à usage unique, ce qui réduit l'exposition sans protéger le bitcoin lui-même.",
+   "src": [
+    "Yahoo Finance",
+    "https://finance.yahoo.com/markets/crypto/articles/coinbase-sets-jan-19-bitcoin-174524660.html"
+   ]
+  },
+  {
+   "date": "2027-12-31",
+   "tag": "pq",
+   "text": "Last day for new P-256 and Ed25519 signatures under US standards.",
+   "text_fr": "Dernier jour pour de nouvelles signatures P-256 et Ed25519 selon les normes américaines.",
+   "src": [
+    "PostQuantum",
+    "https://postquantum.com/security-pqc/nist-deprecates-p256-ed25519/"
    ]
   }
  ]

@@ -102,8 +102,9 @@ function drawRace() {
   $("race").innerHTML = `<div class="r"><span></span><div class="yrs">${yrs}</div></div>` +
     A.race.map(r => {
       const a = x(r.from), open = r.to == null, b = open ? 100 : x(r.to);
-      /* the label sits after the bar, or before it when the bar ends near the edge */
-      const lab = open ? `left:10px` : b < 60 ? `left:calc(${b}% + 9px)` : `right:calc(${100 - a}% + 9px)`;
+      /* the label sits after the bar; if the bar ends near the edge, before it, or on it
+         when it also starts near the other edge */
+      const lab = open ? `left:10px` : b < 60 ? `left:calc(${b}% + 9px)` : a < 35 ? `left:calc(${a}% + 9px);color:#fff` : `right:calc(${100 - a}% + 9px)`;
       return `<div class="r"><div class="who" style="color:${RC[r.kind]}">${L(r, "who")}</div>` +
         `<div class="lane"><i class="${open ? "open" : ""}" style="left:${a}%;width:${b - a}%;` +
         `background-color:${RC[r.kind]};opacity:${open ? .28 : .85}"></i>` +
