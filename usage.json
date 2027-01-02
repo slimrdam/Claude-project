@@ -39,13 +39,13 @@
    "reach": "fees",
    "scale": "$41.6B freely transferable at 30 November 2026, all chains.",
    "scale_fr": "41,6 Md$ librement transférables au 30 novembre 2026, toutes chaînes.",
-   "brake": "93.7% sits idle: only 6.3% serves as collateral, so it generates few transactions.",
-   "brake_fr": "93,7 % reste inactif : seuls 6,3 % servent de garantie, d'où peu de transactions.",
+   "brake": "Ethereum is losing share: from 56% to 33% during 2026 on one count, from 66% to 37% on another. Its own total still grew. Most of it also sits idle: only 6.3% serves as collateral, so it generates few transactions.",
+   "brake_fr": "Ethereum perd des parts : de 56 % à 33 % en 2026 selon un décompte, de 66 % à 37 % selon un autre. Son propre total a pourtant progressé. L'essentiel reste aussi inactif : seuls 6,3 % servent de garantie, d'où peu de transactions.",
    "src": [
     "RedStone",
     "https://www.redstone.finance/research/onchain-finance-report-and-outlook/"
    ],
-   "as_of": "2026-12-24"
+   "as_of": "2027-01-02"
   },
   {
    "id": "deposits",

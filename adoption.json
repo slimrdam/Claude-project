@@ -1,6 +1,6 @@
 {
  "_comment": "Editorial half of the adoption page (part three). NOT auto-refreshed; tracker.json holds the live half. Every block carries its own as_of and the page prints it. Bilingual: *_fr fields are the French copy. In `race`, from/to are decimal years for the target window; to:null means no date has been published. In `signals`, `state` is good / flat / bad and is set by hand against the rule printed on the page.",
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "race": [
   {
    "who": "Ethereum, accounts",
@@ -213,11 +213,11 @@
     ]
    },
    {
-    "text": "Much of the count is not commerce. Chainalysis attributes a large part of the early volume to meme-coin farming, and counts differ widely between trackers.",
-    "text_fr": "Une bonne part du décompte n'est pas du commerce. Chainalysis attribue une large part des premiers volumes à la chasse aux memecoins, et les décomptes varient fortement d'un outil à l'autre.",
+    "text": "Much of the count is not commerce. TRM Labs attributes only 0.6% to 7.5% of the screened value to actual AI agents, and admits that they are hard to tell from ordinary scripts.",
+    "text_fr": "Une bonne part du décompte n'est pas du commerce. TRM Labs n'attribue que 0,6 % à 7,5 % de la valeur examinée à de véritables agents IA, et reconnaît qu'ils se distinguent mal de simples scripts.",
     "src": [
-     "Chainalysis",
-     "https://www.chainalysis.com/blog/x402-agentic-payments-adoption/"
+     "Spoted Crypto",
+     "https://www.spotedcrypto.com/trm-labs-x402-ai-agent-payments-report-2026/"
     ]
    },
    {
@@ -278,7 +278,7 @@
   },
   "law": {
    "state": "good",
-   "as_of": "2026-12-23",
+   "as_of": "2027-01-02",
    "src": [
     "Cointelegraph",
     "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight"
@@ -460,19 +460,29 @@
     "The Block",
     "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "tag": "law",
+   "text": "New York adopts its final stablecoin rules, aligned with the federal law and effective on 18 January. Federal certification is still to come.",
+   "text_fr": "New York adopte ses règles définitives sur les stablecoins, alignées sur la loi fédérale et applicables le 18 janvier. La certification fédérale reste à obtenir.",
+   "src": [
+    "Crowdfund Insider",
+    "https://www.crowdfundinsider.com/2026/12/333442-new-york-dfs-finalizes-stablecoin-rules-aligned-with-the-genius-act-ahead-of-2027-federal-effective-date/"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "tag": "eth",
+   "text": "Tokenised assets end 2026 up sharply, but Ethereum's share falls to about a third, as BNB Chain, Stellar and Solana grow faster.",
+   "text_fr": "Les actifs tokenisés terminent 2026 en forte hausse, mais la part d'Ethereum tombe à environ un tiers, BNB Chain, Stellar et Solana progressant plus vite.",
+   "src": [
+    "CCN",
+    "https://www.ccn.com/news/crypto/ethereum-loses-market-share-tokenization-boom/"
+   ]
   }
  ],
  "calendar": [
-  {
-   "date": "2026-12-25",
-   "tag": "btc",
-   "text": "About $12.4B of bitcoin options expire across four exchanges. A source of short-term swings, not of direction.",
-   "text_fr": "Environ 12,4 Md$ d'options sur bitcoin expirent sur quatre plateformes. Une source d'à-coups, pas de tendance.",
-   "src": [
-    "Bitcoinist",
-    "https://bitcoinist.com/bitcoin-options-expiry-christmas"
-   ]
-  },
   {
    "date": "2026-12-29",
    "tag": "pq",
