@@ -22,5 +22,8 @@ covers what no feed can know: rules, upgrades, launches, announcements.
    `index.html`, `update.py`, or the drawings in `scenarios.json`. If ETH/BTC closes a
    week above `confirm` or falls below `void`, say that the paths need redrawing.
 6. `node tools/check_pages.js` must report 0 problems. Commit and push.
-7. Report in under 200 words: what changed, what was checked and did not change, what
-   could not be confirmed.
+7. Publish: merge `main` into the branch if it moved, check again, push the branch to
+   `main` (never forced) and wait for the "update" run to succeed. If a check fails, the
+   merge conflicts or the run fails, leave `main` alone and say so.
+8. Notify the owner's phone, whether it was published or not, then report in under 200
+   words: what changed, what was checked and did not change, what could not be confirmed.
